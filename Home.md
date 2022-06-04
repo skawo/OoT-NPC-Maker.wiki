@@ -152,9 +152,82 @@ Syntax: <br>
 `goto [label_name]`
 
 ###  If, While
+
+* FLAG_INF 
+* FLAG_EVENT 
+* FLAG_SWITCH 
+* FLAG_SCENE 
+* FLAG_TREASURE 
+* FLAG_ROOM_CLEAR 
+* FLAG_SCENE_COLLECT 
+* FLAG_TEMPORARY 
+* FLAG_INTERNAL 
+* LINK_IS_ADULT 
+* IS_DAY 
+* IS_TALKING 
+* PLAYER_HAS_EMPTY_BOTTLE 
+* IN_CUTSCENE 
+* TEXTBOX_ON_SCREEN 
+* TEXTBOX_DRAWING 
+* PLAYER_HAS_MAGIC 
+* ATTACKED 
+* REF_ACTOR_EXISTS 
+* PICKUP_IDLE 
+* PICKUP_PICKED_UP 
+* PICKUP_THROWN 
+* PICKUP_LANDED 
+* PLAYER_RUPEES 
+* SCENE_ID 
+* PLAYER_SKULLTULAS 
+* PATH_NODE 
+* ANIMATION_FRAME 
+* CUTSCENE_FRAME 
+* PLAYER_HEALTH 
+* PLAYER_BOMBS 
+* PLAYER_BOMBCHUS 
+* PLAYER_ARROWS 
+* PLAYER_DEKUNUTS 
+* PLAYER_DEKUSTICKS 
+* PLAYER_BEANS 
+* PLAYER_SEEDS 
+* EXT_VAR 
+* STICK_X 
+* STICK_Y 
+* ITEM_BEING_TRADED 
+* TRADE_STATUS 
+* PLAYER_MASK 
+* TIME_OF_DAY 
+* ANIMATION 
+* PLAYER_HAS_INVENTORY_ITEM 
+* PLAYER_HAS_QUEST_ITEM 
+* PLAYER_HAS_DUNGEON_ITEM 
+* BUTTON_PRESSED 
+* BUTTON_HELD 
+* TARGETTED 
+* DISTANCE_FROM_PLAYER 
+* LENS_OF_TRUTH_ON 
+* DAMAGED_BY 
+* ROOM_ID 
+
 ###  Item
+
+Used to change the player's inventory.
+
+Syntax: <br>
+`item give [INVENTORY_ITEM]` - Gives the player the specified item without any cutscene (i.e silently) 
+`item award [AWARD_ITEM]` - Gives the player the specified item with a confirmation cutscene (i.e Link holds the item up in the air, textbox describing the item pops up)
+`item take [INVENTORY_ITEM]` - Takes away the specified item from the player, if they have it. If the taken item is a bottle item, it gets replaced with a bottle. If this function is executed due to a trade, and the player has multiple of the same bottle item, the specific bottle item that was chosen to initiate the trade will be taken automatically.
+
+You can find the values for INVENTORY_ITEM and AWARD_ITEM by right-clicking the script and going into the appropriate submenu.
+
 ###  Kill
 ###  Nop
+
+Does nothing.
+
+Syntax<br>
+`Nop`
+
 ###  Particle
 ###  Pickup
 ###  Play
