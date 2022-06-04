@@ -240,7 +240,7 @@ TARGET can be one of the following:
 Does nothing.
 
 Syntax<br>
-`Nop`
+`nop`
 
 ###  Particle
 ###  Pickup
@@ -255,14 +255,38 @@ Syntax: <br>
 `play cutscene` - Starts the cutscene defined for the current scene's header.
 `play cutscene [HEADER_ID]` - Starts the cutscene defined for the specified header ID.
 
-You can find the values for SFX_NAME and BGM_NAMEby right-clicking the script and going into the appropriate submenu.
+You can find the values for SFX_NAME and BGM_NAME by right-clicking the script and going into the appropriate submenu.
 
 ###  Player_Talk
+
+Used to force the player into a conversation.
+
+Syntax: <br>
+`player_talk [Message]`
+`player_talk [Message_Adult] [Message_Child]` 
+
+_Message_Adult_ and _Message_Child_ can either be a name of a message defined for the actor in the Messages tab, or an ID of a message from the game's _message_static_ file. If only one is supplied, then it gets displayed regardless of age. If two, the first message is shown when Link is an adult, and the second when he's a child.
+
 ###  (!) Position
 ###  Return
+
+Halts execution on this frame. On the next frame, the script resumes from the start position.
+
+Syntax<br>
+`return`
+
 ###  !Rotation
 ###  (!) Scale
 ###  Script
+
+Allows stopping and starting of scripts.
+
+Syntax<br>
+`script stop [SCRIPT ID]` - Stops script.
+`script start [SCRIPT ID]` - Starts script.
+
+Script ID is zero indexed.
+
 ###  Set
 
 * TARGET_LIMB
@@ -334,12 +358,9 @@ You can find the values for SFX_NAME and BGM_NAMEby right-clicking the script an
 * PLAYER_SEEDS
 * PLAYER_RUPEES
 * PLAYER_HEALTH
-
 * ENV_COLOR
 * LIGHT_COLOR
-
 * RESPONSE_ACTIONS
-
 * ANIMATION_OBJECT
 * ANIMATION_OFFSET
 * ANIMATION_STARTFRAME
@@ -398,6 +419,17 @@ You can find the values for SFX_NAME and BGM_NAMEby right-clicking the script an
 ### Spawn
 ###  Trade
 ###  Warp
+
+Allows the actor to warp the player somewhere.
+
+Syntax<br>
+`warp [ROUTE ID]`<br>
+`warp [ROUTE ID] [SCENE LOAD FLAG]`<br>
+`warp [ROUTE ID] [SCENE LOAD FLAG] [NEXT CUTSCENE INDEX]`<br>
+
+ROUTE ID is the entrance index in the game's route file.<br>
+SCENE LOAD FLAG is used for special functions in the game. For example, setting it to 2 will load the File Select Menu.<br>
+NEXT CUTSCENE INDEX is used to define the cutscene to play once the player arrives at the destination.<br>
 
 
 
