@@ -20,7 +20,7 @@ It is possible to define certain constants similarly how you would in C:<br>
 And then use them later in the code:<br>
 `set var.1 = example` 
 
-Definitions cannot contain spaces.
+The constant defined cannot contain spaces.
 
 ## Labels
 Labels can be defined by adding a unique name ending with a single colon. Other functions can then jump to this label:
