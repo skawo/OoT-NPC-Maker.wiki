@@ -310,7 +310,7 @@ Syntax: <br>
 
 _Message_Adult_ and _Message_Child_ can either be a name of a message defined for the actor in the Messages tab, or an ID of a message from the game's _message_static_ file. If only one is supplied, then it gets displayed regardless of age. If two, the first message is shown when Link is an adult, and the second when he's a child.
 
-Examples:
+Examples:<br>
 ![image](https://user-images.githubusercontent.com/43761362/172025127-777e7201-e2a0-41fe-bd7e-88b12f2660dd.png)
 
 ***
