@@ -244,6 +244,12 @@ Syntax<br>
 
 ###  Particle
 ###  Pickup
+
+Makes the actor pickuppable. Further actions should be controlled by the _IF PICKUP_IDLE_, _IF PICKUP_THROWN_, _IF PICKUP_PICKED_UP_ and IF _PICKUP_LANDED_ functions. 
+
+Syntax<br>
+`pickup`
+
 ###  Play
 
 Used to start cutscenes, sound effects and music.
@@ -266,6 +272,41 @@ Syntax: <br>
 `player_talk [Message_Adult] [Message_Child]` 
 
 _Message_Adult_ and _Message_Child_ can either be a name of a message defined for the actor in the Messages tab, or an ID of a message from the game's _message_static_ file. If only one is supplied, then it gets displayed regardless of age. If two, the first message is shown when Link is an adult, and the second when he's a child.
+
+### Talk
+
+Makes the actor possible to be talked with within the range defined in the Behavior tab.
+Upon being talked to, the script moves onto the block of code defined until the _endtalk _tag.
+
+Syntax: <br>
+`talk [Message] ... endtalk`<br>
+`talk [Message_Adult] [Message_Child] ... endtalk`
+
+_Message_Adult_ and _Message_Child_ can either be a name of a message defined for the actor in the Messages tab, or an ID of a message from the game's _message_static_ file. If only one is supplied, then it gets displayed regardless of age. If two, the first message is shown when Link is an adult, and the second when he's a child.
+
+Examples:
+![image](https://user-images.githubusercontent.com/43761362/172025127-777e7201-e2a0-41fe-bd7e-88b12f2660dd.png)
+
+### Show Textbox
+
+Displays a textbox. If a textbox is already being shown, it gets replaced with this one.
+
+Syntax: <br>
+`show_textbox [Message]`
+`show_textbox [Message_Adult] [Message_Child]` 
+
+_Message_Adult_ and _Message_Child_ can either be a name of a message defined for the actor in the Messages tab, or an ID of a message from the game's _message_static_ file. If only one is supplied, then it gets displayed regardless of age. If two, the first message is shown when Link is an adult, and the second when he's a child.
+
+### Show_Textbox_Sp
+
+Same as show_textbox, but the textbox is not assigned to the actor showing it - which has some rare applications.
+
+### Close Textbox
+
+Closes the currently opened textbox if one is open.
+
+Syntax<br>
+`close_textbox`
 
 ###  (!) Position
 ###  Return
