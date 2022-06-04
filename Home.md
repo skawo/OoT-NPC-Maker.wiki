@@ -242,11 +242,11 @@ Syntax: <br>
 
 TARGET can be one of the following:
 
-1. SELF - Refers to the actor executing the script
-2. NPCMAKER [id] - Refers to an NPC Maker actor with a given ID
-3. ACTOR_ID [id] - Refers to the closest actor with a given ID
-4. PLAYER - Refers to the player actor. **This is NOT the way to reduce the player's health to 0 - this will just delete the player actor!**
-5. REF_ACTOR - Refers to the actor currently set by **SET REF_ACTOR**
+1. SELF - The actor executing the script
+2. NPCMAKER [id] - An NPC Maker actor with a given ID
+3. ACTOR_ID [id] - Closest actor with a given ID
+4. PLAYER - Player actor. **This is NOT the way to reduce the player's health to 0 - this will just delete the player actor!**
+5. REF_ACTOR - Actor currently set by **SET REF_ACTOR**
 
 ***
 
@@ -279,9 +279,9 @@ Used to start cutscenes, sound effects and music.
 Syntax: <br>
 `play sfx [SFX_NAME]` - Plays the given sound effect at the actor's position (i.e the sound effect will be louder and quieter and play in a different speaker depending on the actor position relative to the camera). <br>
 `play sfx_global [SFX_NAME]` - Plays the given sound effect without a position set (i.e the sound effect will be heard even if the actor is far away from the camera). <br>
-`play sfx_global [BGM_NAME]` - Plays music. The currently playing music is stopped and replaced with the specified one.
-`play cutscene` - Starts the cutscene defined for the current scene's header.
-`play cutscene [HEADER_ID]` - Starts the cutscene defined for the specified header ID.
+`play sfx_global [BGM_NAME]` - Plays music. The currently playing music is stopped and replaced with the specified one.<br>
+`play cutscene` - Starts the cutscene defined for the current scene's header.<br>
+`play cutscene [HEADER_ID]` - Starts the cutscene defined for the specified header ID.<br>
 
 You can find the values for SFX_NAME and BGM_NAME by right-clicking the script and going into the appropriate submenu.
 
