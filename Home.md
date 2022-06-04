@@ -320,7 +320,7 @@ Examples:
 Displays a textbox. If a textbox is already being shown, it gets replaced with this one.
 
 Syntax: <br>
-`show_textbox [Message]`
+`show_textbox [Message]`<br>
 `show_textbox [Message_Adult] [Message_Child]` 
 
 _Message_Adult_ and _Message_Child_ can either be a name of a message defined for the actor in the Messages tab, or an ID of a message from the game's _message_static_ file. If only one is supplied, then it gets displayed regardless of age. If two, the first message is shown when Link is an adult, and the second when he's a child.
