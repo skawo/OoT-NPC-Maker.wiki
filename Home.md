@@ -71,7 +71,7 @@ To use this use the keyword _random_, followed by a dot, and then a range in the
 
 * **Actor struct value.** Similarly to above, floating point, 8, 16 and 32 bit values in any given actor can be read and written to. To do so, use the _actorf_, _actor8_, _actor16_, _actor32_ keywords, respectively, followed by a dot and then the offset.
 
-The actor being read or written to needs to be set before this is used. To do so, use the **set ref_actor** function.
+The actor being read or written to needs to be set before this is used. To do so, use the **SET REF_ACTOR** function.
 
 ## Functions
 Functions are divided into two types: ones that halt execution and ones that don't. The former stops executing the script until the condition it describes is met, or until it completes. For example:
@@ -84,26 +84,211 @@ Functions which halt execution will be marked with a **!**
 
 **A list of functions, subfunctions and some of the keywords can be accessed by right-clicking a script.**
 
-* (!) Await
-*  (!) Face
-*  Goto
-*  If, While
-*  Item
-*  Kill
-*  Nop
-*  Particle
-*  Pickup
-*  Play
-*  Player_Talk
-*  (!) Position
-*  Return
-*  !Rotation
-*  (!) Scale
-*  Script
-*  Set
-*  Spawn
-*  Trade
-*  Warp
+### (!) Await
+
+* FLAG_INF
+* FLAG_EVENT
+* FLAG_SWITCH
+* FLAG_SCENE
+* FLAG_TREASURE
+* FLAG_ROOM_CLEAR
+* FLAG_SCENE_COLLECT
+* FLAG_TEMPORARY
+* FLAG_INTERNAL
+* MOVEMENT_PATH_END
+* RESPONSE
+* TALKING_END
+* TEXTBOX_ON_SCREEN
+* FOREVER
+* PATH_NODE
+* FRAMES
+* ANIMATION_FRAME
+* CUTSCENE_FRAME
+* TIME_OF_DAY
+* STICK_X
+* STICK_Y
+* BUTTON_PRESSED
+* BUTTON_HELD
+* TEXTBOX_NUM
+* TEXTBOX_DISMISSED
+* TEXTBOX_DRAWING
+* ANIMATION_END
+* PLAYER_ANIMATION_END
+* EXT_VAR
+
+### (!) Face
+
+Typically used if you want the NPC to face Link upon being talked to.
+
+Syntax: <br>
+`face SUBJECT towards TARGET` - Makes SUBJECT rotate until it is facing TARGET<br>
+`face SUBJECT together_with TARGET` - Makes SUBJECT and TARGET rotate each other until they face each other<br>
+`face SUBJECT away_from TARGET` - Makes SUBJECT rotate until it's facing away from the TARGET<br>
+
+SUBJECT and TARGET can be one of the following:
+
+1. SELF - Refers to the actor executing the script
+2. NPCMAKER [id] - Refers to an NPC Maker actor with a given ID
+3. ACTOR_ID [id] - Refers to the closest actor with a given ID
+4. PLAYER - Refers to the player actor
+5. REF_ACTOR - Refers to the actor currently set by **SET REF_ACTOR**
+
+SUBJECT and TARGET cannot be one and the same.
+
+Examples:
+`face SELF towards PLAYER` - Makes the actor turn towards the player.<br>
+`face NPCMAKER 2 towards NPCMAKER 3` - Makes an NPC Maker actor with the ID of 2 turn towards NPC Maker actor with the ID of 3.<br>
+`face ACTOR_ID 333 away_from PLAYER` - Makes Actor 333 (EN_OWL - Kaepora Gaebora) turn away from the player.<br>
+
+###  Goto
+###  If, While
+###  Item
+###  Kill
+###  Nop
+###  Particle
+###  Pickup
+###  Play
+###  Player_Talk
+###  (!) Position
+###  Return
+###  !Rotation
+###  (!) Scale
+###  Script
+###  Set
+
+* TARGET_LIMB
+* TARGET_DISTANCE
+* HEAD_LIMB
+* WAIST_LIMB
+* LOOKAT_TYPE
+* HEAD_VERT_AXIS
+* HEAD_HORIZ_AXIS
+* WAIST_VERT_AXIS
+* WAIST_HORIZ_AXIS
+* CUTSCENE_SLOT
+* BLINK_SEGMENT
+* TALK_SEGMENT
+* ALPHA
+* MOVEMENT_DISTANCE
+* MAXIMUM_ROAM
+* MOVEMENT_LOOP_DELAY
+* ATTACKED_SFX
+* LIGHT_RADIUS
+* CUTSCENE_FRAME
+* COLLISION_RADIUS
+* COLLISION_HEIGHT
+* MOVEMENT_LOOP_START
+* MOVEMENT_LOOP_END
+* COLLISION_YOFFSET
+* TARGET_OFFSET_X
+* TARGET_OFFSET_Y
+* TARGET_OFFSET_Z
+* MODEL_OFFSET_X
+* MODEL_OFFSET_Y
+* MODEL_OFFSET_Z
+* CAMERA_ID
+* LOOKAT_OFFSET_X
+* LOOKAT_OFFSET_Y
+* LOOKAT_OFFSET_Z
+* CURRENT_PATH_NODE
+* CURRENT_ANIMATION_FRAME
+* LIGHT_OFFSET_X
+* LIGHT_OFFSET_Y
+* LIGHT_OFFSET_Z
+* TIMED_PATH_START_TIME
+* TIMED_PATH_END_TIME
+* MOVEMENT_SPEED
+* TALK_RADIUS
+* SMOOTHING_CONSTANT
+* SHADOW_RADIUS
+* LOOP_MOVEMENT
+* HAS_COLLISION
+* DO_BLINKING_ANIMATIONS
+* DO_TALKING_ANIMATIONS
+* JUST_SCRIPT
+* OPEN_DOORS
+* MOVEMENT_IGNORE_Y
+* FADES_OUT
+* LIGHT_GLOW
+* PAUSE_CUTSCENE
+* INVISIBLE
+* TALK_PERSIST
+* CASTS_SHADOW
+* NO_AUTO_ANIM
+* TALK_MODE
+* PLAYER_BOMBS
+* PLAYER_BOMBCHUS
+* PLAYER_ARROWS
+* PLAYER_DEKUNUTS
+* PLAYER_DEKUSTICKS
+* PLAYER_BEANS
+* PLAYER_SEEDS
+* PLAYER_RUPEES
+* PLAYER_HEALTH
+
+* ENV_COLOR
+* LIGHT_COLOR
+
+* RESPONSE_ACTIONS
+
+* ANIMATION_OBJECT
+* ANIMATION_OFFSET
+* ANIMATION_STARTFRAME
+* ANIMATION_ENDFRAME
+* ANIMATION_SPEED
+* FLAG_INF
+* FLAG_EVENT
+* FLAG_SWITCH
+* FLAG_SCENE
+* FLAG_TREASURE
+* FLAG_ROOM_CLEAR
+* FLAG_SCENE_COLLECT
+* FLAG_TEMPORARY
+* FLAG_INTERNAL
+* MASS
+* PRESS_SWITCHES
+* IS_TARGETTABLE
+* AFFECTED_BY_LENS
+* IS_ALWAYS_ACTIVE
+* IS_ALWAYS_DRAWN
+* REACTS_IF_ATTACKED
+* EXISTS_IN_ALL_ROOMS
+* GRAVITY_FORCE
+* MOVEMENT_PATH_ID
+* PLAYER_CAN_MOVE
+* ACTOR_CAN_MOVE
+* ANIMATION
+* ANIMATION_INSTANTLY
+* SCRIPT_START
+* BLINK_PATTERN
+* TALK_PATTERN
+* SEGMENT_ENTRY
+* DLIST_VISIBILITY
+* CAMERA_TRACKING_ON
+* EXT_VAR
+* TIME_OF_DAY
+* ATTACKED_EFFECT
+* MOVEMENT_TYPE
+* GENERATES_LIGHT
+* REF_ACTOR
+* PLAYER_ANIMATION
+* PLAYER_ANIMATE_MODE
+* DLIST_COLOR
+* DLIST_OFFSET
+* DLIST_TRANS_X
+* DLIST_TRANS_Y
+* DLIST_TRANS_Z
+* DLIST_SCALE
+* DLIST_ROT_X
+* DLIST_ROT_Y
+* DLIST_ROT_Z
+* DLIST_LIMB
+* DLIST_OBJECT
+* RAM
+
+### Spawn
+###  Trade
+###  Warp
 
 
 
