@@ -365,10 +365,10 @@ Syntax<br>
 
 ###  Script
 
-Allows stopping and starting of scripts.
+Allows stopping and starting of scripts. Used for making certain parts of the actor not run. For example, you can define different scripts for different game scenarios and only leave on the one applicable for the situation.
 
 Syntax<br>
-`script stop [SCRIPT ID]` - Stops script.<br>
+`script stop [SCRIPT ID]` - Stops script; the next time the given script is supposed to be executed, it will not be.<br>
 `script start [SCRIPT ID]` - Starts script.
 
 Script ID is zero indexed.
