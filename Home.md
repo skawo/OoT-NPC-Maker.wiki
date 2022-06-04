@@ -214,13 +214,27 @@ Syntax: <br>
 Used to change the player's inventory.
 
 Syntax: <br>
-`item give [INVENTORY_ITEM]` - Gives the player the specified item without any cutscene (i.e silently) 
-`item award [AWARD_ITEM]` - Gives the player the specified item with a confirmation cutscene (i.e Link holds the item up in the air, textbox describing the item pops up)
-`item take [INVENTORY_ITEM]` - Takes away the specified item from the player, if they have it. If the taken item is a bottle item, it gets replaced with a bottle. If this function is executed due to a trade, and the player has multiple of the same bottle item, the specific bottle item that was chosen to initiate the trade will be taken automatically.
+`item give [INVENTORY_ITEM]` - Gives the player the specified item without any cutscene (i.e silently) <br>
+`item award [AWARD_ITEM]` - Gives the player the specified item with a confirmation cutscene (i.e Link holds the item up in the air, textbox describing the item pops up)<br>
+`item take [INVENTORY_ITEM]` - Takes away the specified item from the player, if they have it. If the taken item is a bottle item, it gets replaced with a bottle. If this function is executed due to a trade, and the player has multiple of the same bottle item, the specific bottle item that was chosen to initiate the trade will be taken automatically.<br>
 
 You can find the values for INVENTORY_ITEM and AWARD_ITEM by right-clicking the script and going into the appropriate submenu.
 
 ###  Kill
+
+Used to destroy actors.
+
+Syntax: <br>
+`kill TARGET`
+
+TARGET can be one of the following:
+
+1. SELF - Refers to the actor executing the script
+2. NPCMAKER [id] - Refers to an NPC Maker actor with a given ID
+3. ACTOR_ID [id] - Refers to the closest actor with a given ID
+4. PLAYER - Refers to the player actor. **This is NOT the way to reduce the player's health to 0 - this will just delete the player actor!**
+5. REF_ACTOR - Refers to the actor currently set by **SET REF_ACTOR**
+
 ###  Nop
 
 Does nothing.
@@ -231,6 +245,18 @@ Syntax<br>
 ###  Particle
 ###  Pickup
 ###  Play
+
+Used to start cutscenes, sound effects and music.
+
+Syntax: <br>
+`play sfx [SFX_NAME]` - Plays the given sound effect at the actor's position (i.e the sound effect will be louder and quieter and play in a different speaker depending on the actor position relative to the camera). <br>
+`play sfx_global [SFX_NAME]` - Plays the given sound effect without a position set (i.e the sound effect will be heard even if the actor is far away from the camera). <br>
+`play sfx_global [BGM_NAME]` - Plays music. The currently playing music is stopped and replaced with the specified one.
+`play cutscene` - Starts the cutscene defined for the current scene's header.
+`play cutscene [HEADER_ID]` - Starts the cutscene defined for the specified header ID.
+
+You can find the values for SFX_NAME and BGM_NAMEby right-clicking the script and going into the appropriate submenu.
+
 ###  Player_Talk
 ###  (!) Position
 ###  Return
