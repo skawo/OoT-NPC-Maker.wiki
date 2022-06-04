@@ -276,7 +276,7 @@ _Message_Adult_ and _Message_Child_ can either be a name of a message defined fo
 ### Talk
 
 Makes the actor possible to be talked to. The range within which this is possible is defined in the Behavior tab.
-Upon being talked to, the script moves onto the block of code defined until the _endtalk _tag.
+Upon being talked to, the script moves onto the block of code defined until the _endtalk_ tag.
 
 Syntax: <br>
 `talk [Message] ... endtalk`<br>
