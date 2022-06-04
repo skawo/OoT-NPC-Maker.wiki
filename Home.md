@@ -1,0 +1,111 @@
+This page documents the functionality of what the NPC Maker actor can be made to do.
+
+# Scripts
+Scripts are used to define how the actor behaves outside of the basic movement and appearance settings found in the GUI. They are typically used to define dialogue trees, change animations and make the actor act differently based on game progression, however, the scripting language has been made versatile enough so that scripts can be used for adding functionality outside of the scope of a typical Zelda NPC.
+
+To add a script to an actor, go into the Scripts submenu and select "Add new script". You can also right click one of the tabs.
+You will be prompted to input a script name. This can be anything, but can help keep track of what's what.
+
+You can delete a script in the same fashion; the currently selected script tab is the one that will be deleted.
+
+An actor can have as many scripts as you'd like. They should be treated as de-facto threads. The actor always executes scripts in the order they appear in the GUI (i.e the first script is executed first, etc.). Scripts can be started and restarted from other scripts as necessary through the use of special commands.
+
+## Definitions
+It is possible to define certain constants similarly how you would in C:<br>
+`#define example 1`
+
+And then use them later in the code:<br>
+`set var.1 = example` 
+
+Definitions cannot contain spaces.
+
+## Procedures
+One can define blocks of code that can be reused later within the script by encasing the code in a `proc..endproc` block.
+
+Each procedure requires a name and can require any number of arguments.
+For example:<br>
+![image](https://user-images.githubusercontent.com/43761362/172021671-39ad3378-00bc-4a34-acb0-6b122e5e55e1.png)<br>
+Here we have a procedure named "_talk_with_anim_", which takes one argument: "_talk_animation_". The "_talk_animation_" argument is then used as an argument for the "_set animation_" function.
+
+To use this procedure within a script, you simply suffix the name with `::` and then provide any of the required arguments. For example:<br>
+![image](https://user-images.githubusercontent.com/43761362/172021777-f8ba2cfe-943b-4fd1-a3e5-6a9e696ad10e.png)<br>
+Where "wave" is the name of an animation defined for that actor in the _General Data_ tab.
+
+* To use a procedure, you must provide the same amount of arguments as required by the procedure.
+* Procedures can call other procedures, but they cannot call themselves recursively.
+* A procedure is simply pasted wherever it is used, with appropriate arguments replaced with the values provided.
+
+## Global headers
+By going into the _Scripts_ submenu and clicking "Global Headers", one can access a window where global definitions and procedures can be defined.
+Before compiling a script, all of the global headers are pasted on top of a given script, which lets you use them anywhere without having to redefine them for each actor.
+
+By default, NPC Maker adds a few basic definitions and procedures to this field when creating a new file.
+
+While you can put regular non-procedure non-definition code here, **it should generally be avoided, as then it will be included as part of every actor**!
+
+## Arguments
+There are several types arguments that can be passed to functions:
+
+* **Value.** A simple number or string within a given function's specified range.
+
+* **Script variable.** On the _Behavior_ tab it is possible to set how many of these are allocated in memory. These persist only for as long as the actor exists in memory (meaning, unless "Execute even out of camera" is set, walking away from the NPC far enough will reset them!). 
+
+Script variables can take values from -2,147,483,648 to 2,147,483,647, but only with floating point precision.
+Script variables are referred to with the keyword _var_, followed by a dot and then a number of the variable:
+
+![image](https://user-images.githubusercontent.com/43761362/172022749-06561e19-bc58-402f-9b2b-ade337b73f12.png)
+
+* **Floating point script variable.** Similarly to the above, but able to store floating point values.
+To access these, use the keyword _varf_, followed by a dot and then a number of the variable.
+
+* **RNG value.** Computed at the moment of execution pseudo-random value. A range for the possible values can be specified between -32768 and 32767.
+To use this use the keyword _random_, followed by a dot, and then a range in the form of _min->max_:
+
+![image](https://user-images.githubusercontent.com/43761362/172022730-c0ab2ca9-ff15-4096-b1ad-ebefb1e53f7a.png)
+
+* **Global Context/Play State struct value.** Floating point, 8, 16 and 32 bit values can be read and written to. To do so, use the _globalf_, _global8_, _global16_ and _global32_ keywords, respectively, followed by a dot and then the offset:
+
+![image](https://user-images.githubusercontent.com/43761362/172022876-98283cbb-1d52-46a9-9f08-a41b4cb0af17.png)
+
+* **Save struct value.** Similarly to above, floating point, 8, 16 and 32 bit values in the savefile can be read and written to. To do so, use the _savef_, _save8_, _save16_ and _save32_ keywords, respectively, followed by a dot and then the offset.
+
+* **Actor struct value.** Similarly to above, floating point, 8, 16 and 32 bit values in any given actor can be read and written to. To do so, use the _actorf_, _actor8_, _actor16_, _actor32_ keywords, respectively, followed by a dot and then the offset.
+
+The actor being read or written to needs to be set before this is used. To do so, use the **set ref_actor** function.
+
+## Functions
+Functions are divided into two types: ones that halt execution and ones that don't. The former stops executing the script until the condition it describes is met, or until it completes. For example:
+
+![image](https://user-images.githubusercontent.com/43761362/172023267-1dd96944-0722-4b0d-995e-8188a8a9ac6c.png)
+
+Here, the game switches the actor's animation, and then waits until the player stops talking to them. Once they do, and only then the player will be awarded the Megaton Hammer. 
+
+Functions which halt execution will be marked with a **!**
+
+**A list of functions, subfunctions and some of the keywords can be accessed by right-clicking a script.**
+
+* (!) Await
+*  (!) Face
+*  Goto
+*  If, While
+*  Item
+*  Kill
+*  Nop
+*  Particle
+*  Pickup
+*  Play
+*  Player_Talk
+*  (!) Position
+*  Return
+*  !Rotation
+*  (!) Scale
+*  Script
+*  Set
+*  Spawn
+*  Trade
+*  Warp
+
+
+
+
+
