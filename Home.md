@@ -1,6 +1,9 @@
 This page documents the functionality of what the NPC Maker actor can be made to do.
 
+***
+
 # Scripts
+
 Scripts are used to define how the actor behaves outside of the basic movement and appearance settings found in the GUI. They are typically used to define dialogue trees, change animations and make the actor act differently based on game progression, however, the scripting language has been made versatile enough so that scripts can be used for adding functionality outside of the scope of a typical Zelda NPC.
 
 To add a script to an actor, go into the Scripts submenu and select "Add new script". You can also right click one of the tabs.
@@ -121,6 +124,8 @@ Functions which halt execution will be marked with a **!**
 * PLAYER_ANIMATION_END
 * EXT_VAR
 
+***
+
 ### (!) Face
 
 Typically used if you want the NPC to face Link upon being talked to.
@@ -145,11 +150,15 @@ Examples:<br>
 `face NPCMAKER 2 towards NPCMAKER 3` - Makes an NPC Maker actor with the ID of 2 turn towards NPC Maker actor with the ID of 3.<br>
 `face ACTOR_ID 333 away_from PLAYER` - Makes Actor 333 (EN_OWL - Kaepora Gaebora) turn away from the player.<br>
 
+***
+
 ###  Goto
 Used to jump to a label.
 
 Syntax: <br>
 `goto [label_name]`
+
+***
 
 ###  If, While
 
@@ -209,6 +218,8 @@ Syntax: <br>
 * DAMAGED_BY 
 * ROOM_ID 
 
+***
+
 ###  Item
 
 Used to change the player's inventory.
@@ -219,6 +230,8 @@ Syntax: <br>
 `item take [INVENTORY_ITEM]` - Takes away the specified item from the player, if they have it. If the taken item is a bottle item, it gets replaced with a bottle. If this function is executed due to a trade, and the player has multiple of the same bottle item, the specific bottle item that was chosen to initiate the trade will be taken automatically.<br>
 
 You can find the values for INVENTORY_ITEM and AWARD_ITEM by right-clicking the script and going into the appropriate submenu.
+
+***
 
 ###  Kill
 
@@ -235,6 +248,8 @@ TARGET can be one of the following:
 4. PLAYER - Refers to the player actor. **This is NOT the way to reduce the player's health to 0 - this will just delete the player actor!**
 5. REF_ACTOR - Refers to the actor currently set by **SET REF_ACTOR**
 
+***
+
 ###  Nop
 
 Does nothing.
@@ -242,13 +257,20 @@ Does nothing.
 Syntax<br>
 `nop`
 
+***
+
 ###  Particle
+
+***
+
 ###  Pickup
 
 Makes the actor pickuppable. Further actions should be controlled by the _IF PICKUP_IDLE_, _IF PICKUP_THROWN_, _IF PICKUP_PICKED_UP_ and IF _PICKUP_LANDED_ functions. 
 
 Syntax<br>
 `pickup`
+
+***
 
 ###  Play
 
@@ -263,6 +285,8 @@ Syntax: <br>
 
 You can find the values for SFX_NAME and BGM_NAME by right-clicking the script and going into the appropriate submenu.
 
+***
+
 ###  Player_Talk
 
 Used to force the player into a conversation.
@@ -272,6 +296,8 @@ Syntax: <br>
 `player_talk [Message_Adult] [Message_Child]` 
 
 _Message_Adult_ and _Message_Child_ can either be a name of a message defined for the actor in the Messages tab, or an ID of a message from the game's _message_static_ file. If only one is supplied, then it gets displayed regardless of age. If two, the first message is shown when Link is an adult, and the second when he's a child.
+
+***
 
 ### Talk
 
@@ -287,6 +313,8 @@ _Message_Adult_ and _Message_Child_ can either be a name of a message defined fo
 Examples:
 ![image](https://user-images.githubusercontent.com/43761362/172025127-777e7201-e2a0-41fe-bd7e-88b12f2660dd.png)
 
+***
+
 ### Show Textbox
 
 Displays a textbox. If a textbox is already being shown, it gets replaced with this one.
@@ -297,9 +325,13 @@ Syntax: <br>
 
 _Message_Adult_ and _Message_Child_ can either be a name of a message defined for the actor in the Messages tab, or an ID of a message from the game's _message_static_ file. If only one is supplied, then it gets displayed regardless of age. If two, the first message is shown when Link is an adult, and the second when he's a child.
 
+***
+
 ### Show_Textbox_Sp
 
 Same as show_textbox, but the textbox is not assigned to the actor showing it - which has some rare applications.
+
+***
 
 ### Close Textbox
 
@@ -308,7 +340,12 @@ Closes the currently opened textbox if one is open.
 Syntax<br>
 `close_textbox`
 
+***
+
 ###  (!) Position
+
+***
+
 ###  Return
 
 Halts execution on this frame. On the next frame, the script resumes from the start position.
@@ -316,8 +353,16 @@ Halts execution on this frame. On the next frame, the script resumes from the st
 Syntax<br>
 `return`
 
-###  !Rotation
+***
+
+###  (!) Rotation
+
+***
+
 ###  (!) Scale
+
+***
+
 ###  Script
 
 Allows stopping and starting of scripts.
@@ -327,6 +372,8 @@ Syntax<br>
 `script start [SCRIPT ID]` - Starts script.
 
 Script ID is zero indexed.
+
+***
 
 ###  Set
 
@@ -457,8 +504,16 @@ Script ID is zero indexed.
 * DLIST_OBJECT
 * RAM
 
+***
+
 ### Spawn
+
+***
+
 ###  Trade
+
+***
+
 ###  Warp
 
 Allows the actor to warp the player somewhere.
