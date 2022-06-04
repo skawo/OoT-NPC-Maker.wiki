@@ -368,7 +368,7 @@ Syntax<br>
 Allows stopping and starting of scripts.
 
 Syntax<br>
-`script stop [SCRIPT ID]` - Stops script.
+`script stop [SCRIPT ID]` - Stops script.<br>
 `script start [SCRIPT ID]` - Starts script.
 
 Script ID is zero indexed.
