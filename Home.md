@@ -35,7 +35,7 @@ For example:<br>
 ![image](https://user-images.githubusercontent.com/43761362/172021671-39ad3378-00bc-4a34-acb0-6b122e5e55e1.png)<br>
 Here we have a procedure named "_talk_with_anim_", which takes one argument: "_talk_animation_". The "_talk_animation_" argument is then used as an argument for the "_set animation_" function.
 
-To use this procedure within a script, you simply suffix the name with `::` and then provide any of the required arguments. For example:<br>
+To use this procedure within a script, you simply suffix the name with `::` and then provide any of the required arguments. <br>For example:<br>
 ![image](https://user-images.githubusercontent.com/43761362/172021777-f8ba2cfe-943b-4fd1-a3e5-6a9e696ad10e.png)<br>
 Where "wave" is the name of an animation defined for that actor in the _General Data_ tab.
 
