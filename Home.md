@@ -132,7 +132,7 @@ Typically used if you want the NPC to face Link upon being talked to.
 
 Syntax: <br>
 `face SUBJECT towards TARGET` - Makes SUBJECT rotate until it is facing TARGET<br>
-`face SUBJECT together_with TARGET` - Makes SUBJECT and TARGET rotate each other until they face each other<br>
+`face SUBJECT together_with TARGET` - Makes both SUBJECT and TARGET rotate until they face each other<br>
 `face SUBJECT away_from TARGET` - Makes SUBJECT rotate until it's facing away from the TARGET<br>
 
 SUBJECT and TARGET can be one of the following:
