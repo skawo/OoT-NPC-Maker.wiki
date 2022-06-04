@@ -19,6 +19,11 @@ And then use them later in the code:<br>
 
 Definitions cannot contain spaces.
 
+## Labels
+Labels can be defined by adding a unique name ending with a single colon. Other functions can then jump to this label:
+
+![image](https://user-images.githubusercontent.com/43761362/172024329-c2bbc534-36ec-4d7b-8a35-ba2178f37456.png)
+
 ## Procedures
 One can define blocks of code that can be reused later within the script by encasing the code in a `proc..endproc` block.
 
