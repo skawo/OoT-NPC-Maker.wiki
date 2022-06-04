@@ -146,6 +146,11 @@ Examples:<br>
 `face ACTOR_ID 333 away_from PLAYER` - Makes Actor 333 (EN_OWL - Kaepora Gaebora) turn away from the player.<br>
 
 ###  Goto
+Used to jump to a label.
+
+Syntax: <br>
+`goto [label_name]`
+
 ###  If, While
 ###  Item
 ###  Kill
