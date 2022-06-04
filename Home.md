@@ -135,7 +135,7 @@ SUBJECT and TARGET can be one of the following:
 
 SUBJECT and TARGET cannot be one and the same.
 
-Examples:
+Examples:<br>
 `face SELF towards PLAYER` - Makes the actor turn towards the player.<br>
 `face NPCMAKER 2 towards NPCMAKER 3` - Makes an NPC Maker actor with the ID of 2 turn towards NPC Maker actor with the ID of 3.<br>
 `face ACTOR_ID 333 away_from PLAYER` - Makes Actor 333 (EN_OWL - Kaepora Gaebora) turn away from the player.<br>
