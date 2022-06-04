@@ -33,11 +33,11 @@ One can define blocks of code that can be reused later within the script by enca
 Each procedure requires a name and can require any number of arguments.
 For example:<br>
 ![image](https://user-images.githubusercontent.com/43761362/172021671-39ad3378-00bc-4a34-acb0-6b122e5e55e1.png)<br>
-Here we have a procedure named "_talk_with_anim_", which takes one argument: "_talk_animation_". The "_talk_animation_" argument is then used as an argument for the "_set animation_" function.
+Here we have a procedure named "_talk_with_anim_", which takes two arguments: "_textbox_" and "_talk_animation_". The "_textbox_" argument is passed to the _talk_ function, and the "_talk_animation_" argument is passed to the "_set animation_" function.
 
 To use this procedure within a script, you simply suffix the name with `::` and then provide any of the required arguments. <br>For example:<br>
-![image](https://user-images.githubusercontent.com/43761362/172021777-f8ba2cfe-943b-4fd1-a3e5-6a9e696ad10e.png)<br>
-Where "wave" is the name of an animation defined for that actor in the _General Data_ tab.
+![image](https://user-images.githubusercontent.com/43761362/172025973-b7be4b9e-25a9-41ce-bc46-735b263391e3.png)<br>
+Where "Message" is the name of the message defined in the _Messages_ tab, and "Wave" is the name of an animation defined for that actor in the _General Data_ tab.
 
 * To use a procedure, you must provide the same amount of arguments as required by the procedure.
 * Procedures can call other procedures, but they cannot call themselves recursively.
