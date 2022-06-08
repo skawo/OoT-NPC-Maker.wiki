@@ -185,9 +185,7 @@ To use this use the keyword _random_, followed by a dot, and then a range in the
 
 * **Save struct value.** Similarly to above, floating point, 8, 16 and 32 bit values in the savefile can be read and written to. To do so, use the _savef_, _save8_, _save16_ and _save32_ keywords, respectively, followed by a dot and then the offset.
 
-* **Actor struct value.** Similarly to above, floating point, 8, 16 and 32 bit values in any given actor can be read and written to. To do so, use the _actorf_, _actor8_, _actor16_, _actor32_ keywords, respectively, followed by a dot and then the offset.
-
-The actor being read or written to needs to be set before this is used. To do so, use the **SET REF_ACTOR** function.
+* **Actor struct value.** Similarly to above, floating point, 8, 16 and 32 bit values in any given actor can be read and written to. To do so, use the _actorf_, _actor8_, _actor16_, _actor32_ keywords, respectively, followed by a dot and then the offset. The actor being read or written to needs to be set before this is used. To do so, use the **SET REF_ACTOR** function.
 
 ## Functions
 Functions are divided into two types: ones that halt execution and ones that don't. The former stops executing the script until the condition it describes is met, or until it completes. For example:
