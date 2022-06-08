@@ -747,7 +747,7 @@ All of the parameters inside the `spawn..endspawn` block are optional and set to
 
 * ROTATION - the rotation to spawn the actor with. Value should be given in binary degrees. For easy conversion, you can use the `DEG_` prefix to convert regular degrees to binary degrees. For example:<br>
 `ROTATION DEG_0 DEG_180 DEG_0`<br>
-* SET_AS_REF - if set to true, the actor spawned will be automatically assigned as the REF_ACTOR.
+* SET_AS_REF - if true, REF_ACTOR will be automatically set to the actor being spawned.
 
 Example:<br>
 ![image](https://user-images.githubusercontent.com/43761362/172510481-70ea4bdc-a995-48cb-a4b3-d6208ea90272.png)
