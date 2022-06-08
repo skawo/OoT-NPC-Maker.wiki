@@ -739,7 +739,7 @@ Syntax:<br>
 All of the parameters inside the `spawn..endspawn` block are optional and set to 0 if left unspecified.
 
 * ACTOR ID - internal actor number or name - right click the script and select "Actors" to see a list of retail actor numbers.
-* VARIABLE - 16 bit value of the actor "parameter".
+* VARIABLE - 16-bit value containing the settings ("params") for the actor.
 * POSITION - position to spawn the actor at. There are three modes:<br>
 "ABSOLUTE" - at the exact coordinates in the level.<br>
 "RELATIVE" - coordinates are added to the coordinates of the actor using the spawn function.<br>
