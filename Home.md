@@ -772,7 +772,7 @@ The `trade..endtrade` block must contain three sub-blocks:
 * `failure..endfailure` block lets one special-case any given item - the actor can say different things depending on which wrong thing he's presented with. [WRONG_TRADE_ITEM] is the name of the trade item and can be found in the same way as [ITEM_TO_TRADE]. The final entry on the list should be named DEFAULT, and specifies the message shown in case of any other wrong item being shown.
 * `talked_to` - Specifies the message(s) shown if the player simply talks to the NPC.
 
-One can define different messages to show based on if Link is an adult or a child. If only one message is defined, then it's shown in both cases.
+MessageAdult and MessageChild can either be a name of a message defined for the actor in the Messages tab, or an ID of a message from the game's message_static file. If only one is supplied, then it gets displayed regardless of age. If two, the first message is shown when Link is an adult, and the second when he's a child.
 
 After a `trade..endtrade` block, the trade status may be checked by evaluating `TRADE_STATUS` followed by the logic to execute based on the results of the trade. Note that this does NOT have to result in an actual trade - you can omit the `TRADE_STATUS` checks if you only wish for the NPC to say something based on the item being shown to them, for example.
 
