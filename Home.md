@@ -504,7 +504,7 @@ Syntax<br>
 
 Makes the NPC move. The script is halted until the NPC reaches the destination.
 
-Syntax:
+Syntax:<br>
 `position SET [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD]`<br>
 `position MOVE_BY [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
 `position MOVE_TO [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
