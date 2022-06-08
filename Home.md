@@ -525,6 +525,8 @@ SUBJECT can be one of the following:
 
 If `Ignore Y` is set to true, the NPC will follow collision as it moves instead of strictly adhering to the given Y_COORD.
 
+***
+
 ###  Return
 
 Halts execution on this frame. On the next frame, the script resumes from the start position.
