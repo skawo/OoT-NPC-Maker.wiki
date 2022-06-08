@@ -51,6 +51,21 @@ By default, NPC Maker adds a few basic definitions and procedures to this field 
 
 While you can put regular non-procedure non-definition code here, **it should generally be avoided, as then it will be included as part of every actor**!
 
+## Operators
+Supported operators: 
+
+* =
+* ==
+* >
+* <
+* >=
+* <= 
+* +=
+* -=
+* !=
+
+Note that unlike most languages, = and == operators are interchangeable.
+
 ## Arguments
 There are several types arguments that can be passed to functions:
 
@@ -103,26 +118,169 @@ Functions which halt execution will be marked with a **!**
 * FLAG_SCENE_COLLECT
 * FLAG_TEMPORARY
 * FLAG_INTERNAL
+
+Halts the script and waits until a savefile flag condition matches.
+Refer to <a href="https://wiki.cloudmodding.com/oot/Save_Format#Event_Flags">this documentation</a> for more details on the game conventions of using these flags.
+
+Exception to the above is the FLAG_INTERNAL subtype: This flag is stored within the actor struct, and is meant to be used for NPC logic where it would be wasteful to use an entire script variable. Note that the internal flags will be reset if the NPC despawns.
+
+Syntax:
+`await [Subtype] [Flag Number] [true/false]`<br>
+
+Examples:
+
+`await FLAG_INF 2 true`<br>
+`await FLAG_INTERNAL 12 false`<br>
+
 * MOVEMENT_PATH_END
+
+Halts the script until the NPC finishes its path movement. Meant to be used whenever the NPC is meant to do something once it stops moving.
+
+Syntax:
+`await MOVEMENT_PATH_END`<br>
+
 * RESPONSE
+
+Halts the script until the player provides a response in a textbox. Meant to be used in conjuction with `set responses` function.
+
+Syntax:
+`await RESPONSE`<br>
+
 * TALKING_END
+
+Halts the script until the conversation with the NPC ends. Meant to be used at the end of a TALK ... ENDTALK block.
+Not the same as `AWAIT TEXTBOX_ON_SCREEN false`: this actually checks if the NPC we're talking to is done talking, not just whether there's no textboxes on the screen.
+
+Syntax:
+`await TALKING_END`<br>
+
 * TEXTBOX_ON_SCREEN
+
+Halts the script until the condition of a textbox being or not being on-screen is met.
+
+Syntax:
+`await TEXTBOX_ON_SCREEN [true/false]`<br>
+
 * FOREVER
+
+Halts the script forever. Can be useful in niche applications.
+
+Syntax:
+`await FOREVER`<br>
+
 * PATH_NODE
+
+Halts the script until the NPC reaches the provided path node ID on its path movement. Useful if the NPC is meant to do something upon reaching a particular path node, such as changing animations and etc.
+
+Syntax:
+`await PATH_NODE [Node Id]`<br>
+
 * FRAMES
+
+Halts the script for a given amount of frames.
+
+Syntax:
+`await FRAMES [Num Frames]`<br>
+
 * ANIMATION_FRAME
+
+Halts the script until the NPC's animation reaches the specified animation frame. Useful if the NPC is meant to do something on a specific frame of animation; for example, can be used to play step sounds on the exact frames the NPC's animation makes their feet touch the ground.
+
+Syntax:
+`await ANIMATION_FRAME [Operator] [Animation Frame Number]`<br>
+
 * CUTSCENE_FRAME
+
+Halts the script until the cutscene reaches a certain frame. Useful if the NPC is meant to do something on a specific frame of a cutscene.
+
+Syntax:
+`await CUTSCENE_FRAME [Operator] [Cutscene Frame Number]`<br>
+
 * TIME_OF_DAY
+
+Halts the script until a certain time of day.
+
+Syntax:
+`await TIME_OF_DAY [Operator] [HH:mm]`<br>
+
 * STICK_X
+
+Halts the script until the control stick is moved horizontally to a specified position. Stick positions range from -127 to 127.
+
+Syntax:
+`await STICK_X [Operator] [Value]`<br>
+
 * STICK_Y
+
+Halts the script until the control stick is moved vertically to a specified position. Stick positions range from -127 to 127.
+
+Syntax:
+`await STICK_Y [Operator] [Value]`<br>
+
 * BUTTON_PRESSED
+
+Halts the script until a certain button is pressed. Right click the script menu and go into the keywords submenu to find the possible values for the button field.
+
+Syntax:
+`await BUTTON_PRESSED [Button]`<br>
+
+Example:
+
+`await BUTTON_PRESSED BTN_A`<br>
+
 * BUTTON_HELD
+
+Halts the script until a certain button is held (as in, pressed for longer than 1 frame). Right click the script menu and go into the keywords submenu to find the possible values for the button field.
+
+Syntax:
+`await BUTTON_HELD [Button]`<br>
+
+Example:
+
+`await BUTTON_HELD BTN_CDOWN`<br>
+
 * TEXTBOX_NUM
+
+Halts the script until, when showing a multi-box message, the specified box number is shown. Meant to be used so that NPCs can do something, such as changing their expression, on different textboxes, without having to define extra messages. 
+
+Syntax:
+`await TEXTBOX_NUM 2`<br>
+
 * TEXTBOX_DISMISSED
+
+Halts the script until the player closes a textbox.
+
+Syntax:
+`await TEXTBOX_DISMISSED`<br>
+
 * TEXTBOX_DRAWING
+
+Halts the script until the textbox is being drawn; as in, this condition will only be met while the letters of the message are being unveiled. Useful if you want to play a non-texture talking animation while the text is drawing.
+
+Syntax:
+`await TEXTBOX_DRAWING [true/false]`<br>
+
 * ANIMATION_END
+
+Halts the script until the current animation finishes. Useful only for animations started using `set current_animation ... once`.
+
+Syntax:
+`await ANIMATION_END`<br>
+
 * PLAYER_ANIMATION_END
+
+Halts the script until the current player animation finishes. 
+
+Syntax:
+`await PLAYER_ANIMATION_END`<br>
+
 * EXT_VAR
+* EXT_VARF
+
+Halts the script until the specified NPC Maker NPC's script variable matches. Can be used for inter-NPC interactions.
+
+Syntax:
+`await [Subtype] [NPC Maker Id] [Variable Num] [Operator] [Value]`<br>
 
 ***
 
