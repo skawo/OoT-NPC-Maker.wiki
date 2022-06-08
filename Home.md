@@ -776,6 +776,10 @@ One can define different messages to show based on if Link is an adult or a chil
 
 After being called, the trade status should be checked with the `IF TRADE_STATUS` function, and further logic setup in that conditional block.
 
+Example:<br>
+![image](https://user-images.githubusercontent.com/43761362/172513273-bf39c365-5dec-4f7a-981a-e6de47a9fae7.png)
+
+
 ***
 
 ###  Warp
