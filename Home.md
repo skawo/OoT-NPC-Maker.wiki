@@ -758,6 +758,24 @@ Will spawn Epona 100 units in front of the actor.
 
 ###  Trade
 
+Sets up a trade.
+
+Syntax:<br>
+![image](https://user-images.githubusercontent.com/43761362/172512106-7ca282d1-0180-4d5d-bd8a-65f4ee48311c.png)
+
+This function works in a somewhat similar fashion to the TALK function. When used, it will create an area in which the player's actor icon will change to "Talk". The area's radius can be defined by setting the _Talk/trade radius_ on the behaviour tab. The player can talk to the NPC like normal while in that circle, or present them with a C button item.
+
+[ITEM_TO_TRADE] is the name of a trade item. You can find out the retail game's trade items by right-clicking the script and selecting the "Trade items" submenu.
+
+The `TRADE..ENDTRADE` block must contain three sub-blocks:
+* `SUCCESS` - Specifies the message(s) shown if the player presents the correct trade item.
+* `FAILURE..ENDFAILURE` block lets one special-case any given item - the actor can say different things depending on which wrong thing he's presented with. [WRONG_TRADE_ITEM] is the name of the trade item and can be found in the same way as [ITEM_TO_TRADE]. The final entry on the list should be named DEFAULT, and specifies the message shown in case of any other wrong item being shown.
+* `TALKED_TO` - Specifies the message(s) shown if the player simply talks to the NPC.
+
+One can define different messages to show based on if Link is an adult or a child. If only one message is defined, then it's shown in both cases.
+
+After being called, the trade status should be checked with the `IF TRADE_STATUS` function, and further logic setup in that conditional block.
+
 ***
 
 ###  Warp
