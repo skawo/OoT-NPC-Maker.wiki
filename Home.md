@@ -53,17 +53,17 @@ While you can put regular non-procedure non-definition code here, **it should ge
 
 ## Operators
 Supported operators: 
-
-* =
-* ==
-* >
-* <
-* >=
-* <= 
-* +=
-* -=
-* !=
-
+`
+* `=`
+* `==`
+* `>`
+* `<`
+* `>=`
+* `<=`
+* `+=`
+* `-=`
+* `!=`
+<br>
 Note that unlike most languages, = and == operators are interchangeable.
 
 ## Arguments
