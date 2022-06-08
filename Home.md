@@ -512,7 +512,7 @@ Syntax:<br>
 
 * The `SET` subtype immediately moves the actor to the specified position. 
 * The `MOVE_BY` subtype makes the actor move by the specified distance in each axis, at the provided speed. 
-* The 'MOVE_TO' subtype makes the actor move to the specified coordinate in the level, at the provided speed.
+* The `MOVE_TO` subtype makes the actor move to the specified coordinate in the level, at the provided speed.
 * The `DIRECTION_MOVE_BY` subtype is the same as the `MOVE_BY` subtype, except that the movement is done relative to the actor's rotation. So, for example, using this subtype and setting the Z_COORD to 100 will make the NPC move forward by 100 units.
 
 SUBJECT can be one of the following:
@@ -545,7 +545,7 @@ Syntax:<br>
 
 * The `SET` subtype immediately sets the actor's rotation to the specified one.
 * The `ROTATE_BY` subtype makes the actor rotate by the specified amount in each axis, at the provided speed.
-* The 'ROTATE_TO' subtype makes the actor rotate to the specified rotation, at the provided speed.
+* The `ROTATE_TO` subtype makes the actor rotate to the specified rotation, at the provided speed.
 
 SUBJECT can be one of the following:
 
@@ -572,7 +572,7 @@ Syntax:<br>
 
 * The `SET` subtype immediately sets the actor's scale to the specified one.
 * The `SCALE_BY` subtype makes the actor scale by the specified amount, at the provided speed.
-* The 'SCALE_TO' subtype makes the actor scale to the specified scale, at the provided speed.
+* The `SCALE_TO` subtype makes the actor scale to the specified scale, at the provided speed.
 
 SUBJECT can be one of the following:
 
