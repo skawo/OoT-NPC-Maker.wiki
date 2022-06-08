@@ -511,8 +511,8 @@ Syntax:<br>
 `position DIRECTION_MOVE_BY [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
 
 * The `SET` subtype immediately moves the actor to the specified position. 
-* The `MOVE_BY` subtype makes the actor move by the specified distance in each axis, at the provided speed. 
 * The `MOVE_TO` subtype makes the actor move to the specified coordinate in the level, at the provided speed.
+* The `MOVE_BY` subtype makes the actor move by the specified distance in each axis, at the provided speed. 
 * The `DIRECTION_MOVE_BY` subtype is the same as the `MOVE_BY` subtype, except that the movement is done relative to the actor's rotation. So, for example, using this subtype and setting the Z_COORD to 100 will make the NPC move forward by 100 units.
 
 SUBJECT can be one of the following:
@@ -523,7 +523,7 @@ SUBJECT can be one of the following:
 4. PLAYER - Player actor.
 5. REF_ACTOR - Actor currently set by **SET REF_ACTOR**
 
-If `Ignore Y axis` is set to true, the NPC will follow collision as it moves instead of strictly adhering to the given Y_COORD.
+If `Ignore Y` is set to true, the NPC will follow collision as it moves instead of strictly adhering to the given Y_COORD.
 
 ###  Return
 
