@@ -16,7 +16,7 @@ CAT can compile actors for ZZRTL and ZZRT projects, as well as ROMs. Below are i
 Note: You can make the actor smaller by going into Settings->Change C compile flags and changing -O1 into -Os
 
 ### Debugging switches
-There exist some code switches that enable certain debugging features. To edit them, go into the `CustomActorToolkit.c` file and change their defined value - 0 means that the functionality is disabled, and 1 means that it is enabled.
+Some debugging features can be enabled by changing the definitions in the code. To edit them, go into the `CustomActorToolkit.c` file and change their defined value - 0 means that the functionality is disabled, and 1 means that it is enabled.
 
 The switches consist of:
 * DIRECT_ROM_LOAD - Makes it so that the actor definition file is not loaded in as an object, and instead read directly from the ROM, which saves
