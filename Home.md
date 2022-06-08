@@ -502,7 +502,20 @@ Syntax<br>
 
 ###  (!) Position
 
-***
+Makes the NPC move. The script is halted until the NPC reaches the destination.
+
+Syntax:
+`position SET [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD]`<br>
+`position MOVE_BY [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
+`position MOVE_TO [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
+`position DIRECTION_MOVE_BY [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
+
+* The `SET` subtype immediately moves the actor to the specified position. 
+* The `MOVE_BY` subtype makes the actor move by the specified distance in each axis, at the provided speed. 
+* The 'MOVE_TO' subtype makes the actor move to the specified coordinate in the level, at the provided speed.
+* The `DIRECTION_MOVE_BY` subtype is the same as the `MOVE_BY` subtype, except that the movement is done relative to the actor's rotation. So, for example, using this subtype and setting the Z_COORD to 100 will make the NPC move forward by 100 units.
+
+
 
 ###  Return
 
