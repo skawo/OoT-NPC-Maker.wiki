@@ -515,7 +515,15 @@ Syntax:
 * The 'MOVE_TO' subtype makes the actor move to the specified coordinate in the level, at the provided speed.
 * The `DIRECTION_MOVE_BY` subtype is the same as the `MOVE_BY` subtype, except that the movement is done relative to the actor's rotation. So, for example, using this subtype and setting the Z_COORD to 100 will make the NPC move forward by 100 units.
 
+SUBJECT can be one of the following:
 
+1. SELF - The actor executing the script
+2. NPCMAKER [id] - An NPC Maker actor with a given ID
+3. ACTOR_ID [id] - Closest actor with a given ID
+4. PLAYER - Player actor.
+5. REF_ACTOR - Actor currently set by **SET REF_ACTOR**
+
+If `Ignore Y axis` is set to true, the NPC will follow collision as it moves instead of strictly adhering to the given Y_COORD.
 
 ###  Return
 
