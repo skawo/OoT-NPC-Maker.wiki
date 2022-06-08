@@ -774,7 +774,7 @@ The `TRADE..ENDTRADE` block must contain three sub-blocks:
 
 One can define different messages to show based on if Link is an adult or a child. If only one message is defined, then it's shown in both cases.
 
-After being called, the trade status should be checked with the `IF TRADE_STATUS` function, and further logic setup in that conditional block.
+After a TRADE..ENDTRADE block, the trade status may be checked by evaluating _TRADE_STATUS_ followed by the logic to execute based on the results of the trade. Note that this does NOT have to result in an actual trade - you can omit the TRADE_STATUS checks if you only wish for the NPC to say something based on the item being shown to them, for example.
 
 Example:<br>
 ![image](https://user-images.githubusercontent.com/43761362/172513339-8b2490a4-95c7-40b4-8963-d351763a5f70.png)
