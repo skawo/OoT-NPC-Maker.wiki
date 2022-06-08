@@ -536,6 +536,29 @@ Syntax<br>
 
 ###  (!) Rotation
 
+Makes the NPC rotate. The script is halted until the NPC completes the rotation.
+
+Syntax:<br>
+`rotation SET [SUBJECT] [X_ROT] [Y_ROT] [Z_ROT]`<br>
+`rotation ROTATE_BY [SUBJECT] [X_ROT] [Y_ROT] [Z_ROT] [SPEED]`<br>
+`rotation ROTATE_TO [SUBJECT] [X_ROT] [Y_ROT] [Z_ROT] [SPEED]`<br>
+
+* The `SET` subtype immediately sets the actor's rotation to the specified one.
+* The `ROTATE_BY` subtype makes the actor rotate by the specified amount in each axis, at the provided speed.
+* The 'ROTATE_TO' subtype makes the actor rotate to the specified rotation, at the provided speed.
+
+SUBJECT can be one of the following:
+
+1. SELF - The actor executing the script
+2. NPCMAKER [id] - An NPC Maker actor with a given ID
+3. ACTOR_ID [id] - Closest actor with a given ID
+4. PLAYER - Player actor.
+5. REF_ACTOR - Actor currently set by **SET REF_ACTOR**
+
+The _ROT values should be given in binary degrees. For easy conversion, you can use the DEG_ prefix to convert regular degrees to binary degrees. For example:
+
+`rotation SET SELF DEG_0 DEG_180 DEG_0`
+
 ***
 
 ###  (!) Scale
