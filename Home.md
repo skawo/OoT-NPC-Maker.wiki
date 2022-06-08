@@ -736,7 +736,7 @@ Spawns actors.
 Syntax:<br>
 ![image](https://user-images.githubusercontent.com/43761362/172509552-dc498a39-8f93-4a41-8ddc-1fec52214b9f.png)
 
-All of the parameters inside the `SPAWN..ENDSPAWN` block are optional and set to 0 if left unspecified.
+All of the parameters inside the `spawn..endspawn` block are optional and set to 0 if left unspecified.
 
 * ACTOR ID - internal actor number or name - right click the script and select "Actors" to see a list of retail actor numbers.
 * VARIABLE - 16 bit value of the actor "parameter".
@@ -767,14 +767,14 @@ This function works in a somewhat similar fashion to the TALK function. When use
 
 [ITEM_TO_TRADE] is the name of a trade item. You can find out the retail game's trade items by right-clicking the script and selecting the "Trade items" submenu.
 
-The `TRADE..ENDTRADE` block must contain three sub-blocks:
-* `SUCCESS` - Specifies the message(s) shown if the player presents the correct trade item.
-* `FAILURE..ENDFAILURE` block lets one special-case any given item - the actor can say different things depending on which wrong thing he's presented with. [WRONG_TRADE_ITEM] is the name of the trade item and can be found in the same way as [ITEM_TO_TRADE]. The final entry on the list should be named DEFAULT, and specifies the message shown in case of any other wrong item being shown.
-* `TALKED_TO` - Specifies the message(s) shown if the player simply talks to the NPC.
+The `trade..endtrade` block must contain three sub-blocks:
+* `success` - Specifies the message(s) shown if the player presents the correct trade item.
+* `failure..endfailure` block lets one special-case any given item - the actor can say different things depending on which wrong thing he's presented with. [WRONG_TRADE_ITEM] is the name of the trade item and can be found in the same way as [ITEM_TO_TRADE]. The final entry on the list should be named DEFAULT, and specifies the message shown in case of any other wrong item being shown.
+* `talked_to` - Specifies the message(s) shown if the player simply talks to the NPC.
 
 One can define different messages to show based on if Link is an adult or a child. If only one message is defined, then it's shown in both cases.
 
-After a `TRADE..ENDTRADE` block, the trade status may be checked by evaluating `TRADE_STATUS` followed by the logic to execute based on the results of the trade. Note that this does NOT have to result in an actual trade - you can omit the `TRADE_STATUS` checks if you only wish for the NPC to say something based on the item being shown to them, for example.
+After a `trade..endtrade` block, the trade status may be checked by evaluating `TRADE_STATUS` followed by the logic to execute based on the results of the trade. Note that this does NOT have to result in an actual trade - you can omit the `TRADE_STATUS` checks if you only wish for the NPC to say something based on the item being shown to them, for example.
 
 Example:<br>
 ![image](https://user-images.githubusercontent.com/43761362/172513339-8b2490a4-95c7-40b4-8963-d351763a5f70.png)
