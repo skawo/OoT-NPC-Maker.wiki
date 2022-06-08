@@ -588,7 +588,7 @@ The SCALE value applies to all axis.
 
 ###  Script
 
-Allows stopping and starting of scripts. Used for making certain parts of the actor not run. For example, you can define different scripts for different game scenarios and only leave on the one applicable for the situation.
+Stops and starts scripts. Used for making certain parts of the actor not run. For example, you can define different scripts for different game scenarios and only leave on the one applicable for the situation.
 
 Syntax<br>
 `script stop [SCRIPT ID]` - Stops script; the next time the given script is supposed to be executed, it will not be.<br>
@@ -731,7 +731,7 @@ Script ID is zero indexed.
 
 ### Spawn
 
-Allows one to spawn actors.
+Spawns actors.
 
 Syntax:<br>
 ![image](https://user-images.githubusercontent.com/43761362/172509552-dc498a39-8f93-4a41-8ddc-1fec52214b9f.png)
