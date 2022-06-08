@@ -502,7 +502,7 @@ Syntax<br>
 
 ###  (!) Position
 
-Makes the NPC move. The script is halted until the NPC reaches the destination.
+Makes the actor move. The script is halted until the NPC reaches the destination.
 
 Syntax:<br>
 `position SET [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD]`<br>
@@ -536,7 +536,7 @@ Syntax<br>
 
 ###  (!) Rotation
 
-Makes the NPC rotate. The script is halted until the NPC completes the rotation.
+Makes the actor rotate. The script is halted until the NPC completes the rotation.
 
 Syntax:<br>
 `rotation SET [SUBJECT] [X_ROT] [Y_ROT] [Z_ROT]`<br>
@@ -555,13 +555,34 @@ SUBJECT can be one of the following:
 4. PLAYER - Player actor.
 5. REF_ACTOR - Actor currently set by **SET REF_ACTOR**
 
-The _ROT values should be given in binary degrees. For easy conversion, you can use the DEG_ prefix to convert regular degrees to binary degrees. For example:
+The `_ROT` values should be given in binary degrees. For easy conversion, you can use the `DEG_` prefix to convert regular degrees to binary degrees. For example:
 
 `rotation SET SELF DEG_0 DEG_180 DEG_0`
 
 ***
 
 ###  (!) Scale
+
+Makes the actor change size. The script is halted until the NPC completes the change.
+
+Syntax:<br>
+`scale SET [SUBJECT] [SCALE]`<br>
+`scale SCALE_BY [SUBJECT] [SCALE] [SPEED]`<br>
+`scale SCALE_TO [SUBJECT] [SCALE] [SPEED]`<br>
+
+* The `SET` subtype immediately sets the actor's scale to the specified one.
+* The `SCALE_BY` subtype makes the actor scale by the specified amount, at the provided speed.
+* The 'SCALE_TO' subtype makes the actor scale to the specified scale, at the provided speed.
+
+SUBJECT can be one of the following:
+
+1. SELF - The actor executing the script
+2. NPCMAKER [id] - An NPC Maker actor with a given ID
+3. ACTOR_ID [id] - Closest actor with a given ID
+4. PLAYER - Player actor.
+5. REF_ACTOR - Actor currently set by **SET REF_ACTOR**
+
+The SCALE value applies to all axis.
 
 ***
 
