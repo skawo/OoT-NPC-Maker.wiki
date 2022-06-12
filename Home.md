@@ -95,10 +95,10 @@ This is used to set the environment color separately for each limb. For example,
 ![image](https://user-images.githubusercontent.com/43761362/173249232-84e4b5cf-d57d-4910-8c82-d3beaa9578e6.png)
 
 * Look at Link type - Decides how the NPC will respond to Link moving around them.
- - Body - Makes the entire NPC turn their whole model to look at Link,
- - Head - Makes the NPC move the limb chosen in the "Head" section below to look at Link,
- - Waist - Makes the NPC move the limb chosen in the "Waist" section below to look at Link,
- - Head and Waist - Makes the NPC move both the limbs chosen in the sections below. Waist is moved less than the head to make the action look natural.
+  1. Body - Makes the entire NPC turn their whole model to look at Link,
+  2. Head - Makes the NPC move the limb chosen in the "Head" section below to look at Link,
+  3. Waist - Makes the NPC move the limb chosen in the "Waist" section below to look at Link,
+  4. Head and Waist - Makes the NPC move both the limbs chosen in the sections below. Waist is moved less than the head to make the action look natural.
 * Head/Waist section - Decides which limb and at which axes the limbs are moved for the "Look at Link type" setting above.
 * Degrees Horizontally/Degrees vertically - Decided how much each limb will move for the "Look at Link type" setting above.
 * Offset - Normally, the NPC tracks Link's head position. This can be used to adjust this position. Each numeric box corresponds to an axis: X, Y, Z, in that order.
@@ -113,11 +113,11 @@ This is used to set the environment color separately for each limb. For example,
 * Mass - Decides whether the NPC can be displaced by the player and other NPCs by being pushed. Mass of 254 is the default, and makes the NPC only be pushed by objects with mass of 255. NPC with mass of 255 cannot be pushed by anything. Sometimes, having a lower mass is beneficial in case NPC collisions can occur.
 
 * Movement type - Decides which movement style the NPC should use.
-- Roam - Makes the NPC walk around randomly. "Movement distance" defines the maximum distance the NPC can move by at once. "Roam Max dist" defines the radius of the circle the NPC can move in. If the NPC gets to the edge of this radius, their next move will angle them towards the middle of the circle. "Movement delay" is the time between each movement. If movement delay is set to 0, then the time between each move will be random.
-- Follow - Makes the NPC walk towards Link. "Movement distance" defines the distance the NPC will stop at away from Link.
-- Run away - Makes the NPC walk away from Link. The NPC will start walking away once Link gets within 3x their collision radius. "Movement distance" defines how far they will move away.
-- Path - Makes the NPC follow a path. "Path ID" decides which path the NPC will take. "Loop start" and "Loop end node" fields define loop nodes - if you want the NPC to move infinitely, upon setting these and checking "Loop", once the NPC reaches the "loop end node", it will move towards the "loop start" one and keep moving from there. If "Loop" is not checked, these define the start and end nodes on the path. "Movement delay" field defines the delay taken between each loop - if set, the NPC will pause on the "loop end" node. 
- - Timed path - Makes the NPC follow a path, but when the movement starts and the movement speed is directly defined by the "Path start" and "Path end time" fields. The NPC will follow this path every single day.
+1. Roam - Makes the NPC walk around randomly. "Movement distance" defines the maximum distance the NPC can move by at once. "Roam Max dist" defines the radius of the circle the NPC can move in. If the NPC gets to the edge of this radius, their next move will angle them towards the middle of the circle. "Movement delay" is the time between each movement. If movement delay is set to 0, then the time between each move will be random.
+2. Follow - Makes the NPC walk towards Link. "Movement distance" defines the distance the NPC will stop at away from Link.
+3. Run away - Makes the NPC walk away from Link. The NPC will start walking away once Link gets within 3x their collision radius. "Movement distance" defines how far they will move away.
+4. Path - Makes the NPC follow a path. "Path ID" decides which path the NPC will take. "Loop start" and "Loop end node" fields define loop nodes - if you want the NPC to move infinitely, upon setting these and checking "Loop", once the NPC reaches the "loop end node", it will move towards the "loop start" one and keep moving from there. If "Loop" is not checked, these define the start and end nodes on the path. "Movement delay" field defines the delay taken between each loop - if set, the NPC will pause on the "loop end" node. 
+5. Timed path - Makes the NPC follow a path, but when the movement starts and the movement speed is directly defined by the "Path start" and "Path end time" fields. The NPC will follow this path every single day.
 * Smoothing constant - attempts to make the NPC curve its path smoothly between nodes to appear more natural. If set to negative values, the NPC will follow the path exactly. The higher the value, the more smoothing is applied. **Too- high smoothing may make the NPC move in a circle.**
 * Gravity force - the downward movement applied to the NPC, i.e how fast the NPC will fall if placed in mid air. Gravity doesn't apply if the NPC has no collision, to prevent falling through the floor.
 * Ignore Y node axis - checking this makes the NPC follow the level's collision instead of adhering strictly to the path node placement, allowing for easier placement of the nodes.
