@@ -102,16 +102,16 @@ This is used to set the environment color separately for each limb. For example,
 * Head/Waist section - Decides which limb and at which axes the limbs are moved for the "Look at Link type" setting above.
 * Degrees Horizontally/Degrees vertically - Decided how much each limb will move for the "Look at Link type" setting above.
 * Offset - Normally, the NPC tracks Link's head position. This can be used to adjust this position. Each numeric box corresponds to an axis: X, Y, Z, in that order.
-
+<br><br>
 * Draws shadow - Causes the NPC to draw a shadow underneath it.
 * Radius - The radius of the drawn shadow.
-
+<br><br>
 * Has collision - Causes the NPC to have collision. NPC Maker NPCs all have cyllindrical collisions.
 * Radius - The radius of the collision cyllinder.
 * Height - The height of the collision cyllinder.
 * Y Offset - The vertical position offset of the collision cyllinder (negative values push the cyllinder down, positive ones upward).
 * Mass - Decides whether the NPC can be displaced by the player and other NPCs by being pushed. Mass of 254 is the default, and makes the NPC only be pushed by objects with mass of 255. NPC with mass of 255 cannot be pushed by anything. Sometimes, having a lower mass is beneficial in case NPC collisions can occur.
-
+<br><br>
 * Movement type - Decides which movement style the NPC should use.
   1. Roam - Makes the NPC walk around randomly. "Movement distance" defines the maximum distance the NPC can move by at once. "Roam Max dist" defines the radius of the circle the NPC can move in. If the NPC gets to the edge of this radius, their next move will angle them towards the middle of the circle. "Movement delay" is the time between each movement. If movement delay is set to 0, then the time between each move will be random.
   2. Follow - Makes the NPC walk towards Link. "Movement distance" defines the distance the NPC will stop at away from Link.
@@ -121,19 +121,19 @@ This is used to set the environment color separately for each limb. For example,
 * Smoothing constant - attempts to make the NPC curve its path smoothly between nodes to appear more natural. If set to negative values, the NPC will follow the path exactly. The higher the value, the more smoothing is applied. **Too- high smoothing may make the NPC move in a circle.**
 * Gravity force - the downward movement applied to the NPC, i.e how fast the NPC will fall if placed in mid air. Gravity doesn't apply if the NPC has no collision, to prevent falling through the floor.
 * Ignore Y node axis - checking this makes the NPC follow the level's collision instead of adhering strictly to the path node placement, allowing for easier placement of the nodes.
-
+<br><br>
 * Targettable - Makes the NPC possible to be targetted.
 * Target limb - Which NPC's limb should be targetted.
 * Talk/trade radius - radius of the circle away from the NPC in which Link's A button command changes to "Speak" or "Pick up" if appropriate script functions (``TALK, TRADE, PICKUP``) are used.
 * Target distance - Defines how far the NPC may be targetted from. 
 * Offset - Normally, the targetting reticle falls directly onto the selected NPC's limb's base position. These fields can be used to offset that position - each number box corresponds to axis X, Y, Z, in that order.
-
+<br><br>
 * Cutscene slot - If a cutscene is started, the NPC will follow the actions defined for this slot. Below is a screenshot from SharpOcarina with a cutscene action defined for slot 4, during which the NPC will use its fifth defined animation.
 ![image](https://user-images.githubusercontent.com/43761362/173250374-28aeaf22-c366-41ad-85d1-1181cff55071.png)
 * NPC To Ride - If set, the NPC's movement will be sychronized with another NPC Maker NPC. If either NPC is attacked, both will react. If either NPC is talked to, both will stop. Can be used to create NPCs riding horses.
 * Scripts variables - The amount of script variables to allocate. See the scripts section for more details.
 * Scripts float variables - The amount of script floating point variables to allocate. See the scripts section for more details.
-
+<br><br>
 * Update even out of camera - the NPC will not despawn when it goes out of camera, preserving its position and state no matter where in the level you are.
 * Draw even out of camera - the NPC will continue to draw when it goes out of camera. This can be used for NPCs you're meant to see from very far apart, but is taxing on the hardware.
 * Presses switches - the NPC will depress floor switches if it walks over them.
@@ -144,11 +144,11 @@ This is used to set the environment color separately for each limb. For example,
 * Just run script - The NPC doesn't perform any of its functions apart from the ones defined by the scripts.
 * Invisible - The NPC is not drawn.
 * Exist in all rooms - The NPC will persist on room changes.
-
+<br><br>
 * React if attacked - If an attack is directed at the NPC, it will play its "Attacked" animation. Note that, by default, all attacks trigger this. If you need a specific attack to trigger a reaction, scripts must be used. See ``IF ATTACKED_BY``.
 * Sound effect - The sound to play upon being attacked.
 * Hit effect - The particle effect to show once the NPC is attacked.
-
+<br><br>
 * Generate light - Makes a circle of light appear. Can be used if the NPC is meant to hold lamps, etc. The light will illuminate nearby actors.
 * Color - Color of the generated light.
 * Glow - Makes the circle of light shimmer instead of staying constant.
