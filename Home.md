@@ -60,10 +60,13 @@ Using your scene editing tool, add the actor to the scene (ID depends into which
 This section describes the fields found in the NPC Maker GUI.
 
 ## General Data Tab
+
+This tab is used to define the general actor appearance.
+
 ![image](https://user-images.githubusercontent.com/43761362/172628432-62f9ccd9-f00d-4c10-8131-d840f81933a0.png)
 
 * NPC Name - A reference name for the actor. This can be set to whatever, but it's good to keep things tidy.
-* Object ID - The main object ID to load for the actor. Click the `List` button to view a list of retail objects.
+* Object ID - The main object ID to load for the actor. This object is loaded into memory automatically when the actor is spawned - it doesn't need to be added to the scene object list. Click the `List` button to view a list of retail objects.
 * Hierarchy/Skeleton - Offset into the object ID where the model skeleton is found. You can find this out by using <a href="https://github.com/skawo/Z64Utils">Z64Utils</a> or the OoT decompilation.
 * Draw type - Selects the function to use for drawing the skeleton. Generally, most models use the "Matrix, full opacity" mode. Some older models use Non-Matrix, and horses in particular use the Skin hierarchy type. If your model is setup to change their opacity, and you wish for this to be the case, you should select the "transparency-enabled" modes. If unsure what to select, just try each option and see what works best.
 * Animation type - Should only be changed for Link hierarchy models.
@@ -71,7 +74,7 @@ This section describes the fields found in the NPC Maker GUI.
 * Scale - The model's size. Applies to all three axis.
 * Opacity - Model transparency. Lower = more transculent. Note that the model needs to be specially prepared for this to work.
 * Global environment color - The environment color set before the model is drawn. Environment colours are used for things like colouring Link's tunic.
-If disabled, the environment color is set to white.
+If disabled, the environment color is set to white. Double click this window to open a color picker.
 
 ### Animation definitions table
 This is used to define the animations for the NPC. By default, three animations are added: _Idle_, _Walking_ and _Attacked_. These animations cannot be removed, because their slots are used by the actor's internal logic. This doesn't mean that each NPC must fill them out - if your NPC doesn't move, then the walking animation may just stay blank.
@@ -87,10 +90,41 @@ This is used to define the animations for the NPC. By default, three animations 
 This is used to set the environment color separately for each limb. For example, you can make it so that the NPC's shirt and pants are coloured differently.
 
 * Start limb - The limb ID to set the environment color on. The color then persists for all further limbs, unless another entry on this list sets it to something else.
-* Color - Double click this cell to open the color picker.
+* Color - Double click this cell to open a color picker.
 
 ## Extra Data Tab
+
+This tab is used to define additional models and textures.
+
+![image](https://user-images.githubusercontent.com/43761362/173408176-d8df4f7a-f266-4ddf-997d-a45ba4dfa380.png)
+
+* Extra display lists table - Used to define additional display lists. Can be used to make the NPC hold props, switch parts of their body with another, disable parts of the model, and draw display lists in general.
+
+  1. Purpose - The name of the entry. Used later in scripts to refer to an entry.
+  2. Color - The environment color to set while drawing this display lists. After being drawn, the color is reset to what it was before. Double click this cell to open a color picker.
+  3. Offset - Offset into the specified object to the place where the display list is defined.
+  4. X,Y,Z Transl. - Position offset for the display list. 
+  5. X,Y,Z Rot. - Rotation offset for the display list.
+  6. Scale - Scale for the display list. Display lists inherit the scale of the limb they're attached to - if your main actor has scale of 0.01, setting this scale to 0.01 as well will result in the display list being drawn at 0.0001 scale.
+  7. Limb - The limb of the main actor's object to attach this display list to. If set to -1, the display list is drawn relative to the actor position. If set to -2, the display list is drawn at absolute level coordinates. If set to -3, the display list is drawn directly in front of the camera.
+  8. Object ID - Object to use for this display list. This object is loaded into memory automatically when the actor is spawned - it doesn't need to be added to the scene object list. You can double click this field for a list of available objects. <br>
+If set to -1, the main actor object is used. If set to -2, no object is used, and the offset is instead used as a direct offset into RAM.
+
+* Segments data grid - Typically used to define extra textures for facial expressions, blinking, etc. A model defines that a certain texture is found at a particular point of virtual memory (segment). Setting that segment to the texture's location in physical memory causes that texture to be drawn. 
+Initially, the segment is always set to the first entry in this list. Blinking and talking animations are supported automatically. The selected segment data entry can also be changed with the use of scripts.
+
+  1. Name - Name for this entry. Used later in scripts to refer to an entry.
+  2. Offset - Offset into the specified object to the place where the display list is defined.
+  3. Object ID - Object to use for this entry. This object is loaded into memory automatically when the actor is spawned - it doesn't need to be added to the scene object list. You can double click this field for a list of available objects. <br>
+If set to -1, the main actor object is used. If set to -2, no object is used, and the offset is instead used as a direct offset into RAM. If set to -4, the offset is ignored, and the segment is set to a display list that enables transparency in models setup for it (see, for instance, the [Re-Dead Actor](https://github.com/zeldaret/oot/blob/b0bfa9eb692636663d3871a5d0731750ab6dab55/src/overlays/actors/ovl_En_Rd/z_en_rd.c#L968)). If set to -5, the offset is ignored, and the segment is set to an "end display list" command.
+
+* Blinking / Talking segment - Used to select which segment's textures should be used for blinking and talking. 
+* Blinking / Talking frames between - Used to select how often the blinking/talking textures should update.
+* Blinking / Talking pattern - Used to specify the order of textures to use for blinking and talking. Should take the form of a comma-separated list of segment data entry names.
+
 ## Behavior Tab
+
+This tab is used to define the general actor behavior.
 
 ![image](https://user-images.githubusercontent.com/43761362/173249232-84e4b5cf-d57d-4910-8c82-d3beaa9578e6.png)
 
@@ -150,7 +184,7 @@ This is used to set the environment color separately for each limb. For example,
 * Hit effect - The particle effect to show once the NPC is attacked.
 <br><br>
 * Generate light - Makes a circle of light appear. Can be used if the NPC is meant to hold lamps, etc. The light will illuminate nearby actors.
-* Color - Color of the generated light.
+* Color - Color of the generated light. Double click this button to open a color picker.
 * Glow - Makes the circle of light shimmer instead of staying constant.
 * Radius - Size of the generated light.
 * Limb - The limb to draw the circle of light at.
