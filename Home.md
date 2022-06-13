@@ -1,6 +1,6 @@
 This page documents the functionality of NPC Maker.
 
-# Inserting NPC Maker into the game
+# Installation
 ## Compiling the Actor
 There are multiple ways to compile the actor, the easiest and quickest of which is using the <a href="https://hylianmodding.com/?p=217">Custom Actor Toolkit</a>. Download the tool, extract it and run.
 
