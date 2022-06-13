@@ -656,7 +656,7 @@ Syntax:<br>
    3. DODONGO_FIRE requires _OBJECT_DODONGO_
    4. FREEZARD_SMOKE requires _OBJECT_FZ_
 
-For the sake of performance, whether one of these objects is loaded is NOT checked and loaded automatically before an attempt to spawn a particle. **They must be loaded separately.**
+For the sake of performance, these objects are NOT loaded automatically before an attempt to spawn a particle. **They must be loaded separately.**
 
 Examples:<br>
 ![image](https://user-images.githubusercontent.com/43761362/173459551-5ac68fe0-9bc2-449a-a182-007596b280ed.png)
