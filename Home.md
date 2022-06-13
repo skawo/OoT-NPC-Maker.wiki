@@ -624,15 +624,9 @@ Spawns a particle.
 Syntax:<br>
 ![image](https://user-images.githubusercontent.com/43761362/173459276-8269a8a7-9061-4c0a-beec-2d5358f7a6a7.png)
 
-[PARTICLE] types can be found by right-clicking the script. Certain particles require objects to be loaded:
-   1. LIGHT_POINT requires OBJECT_FHG
-   2. SCORE requires YABUSAME_POINT
-   3. DODONGO_FIRE requires OBJECT_DODONGO
-   4. FREEZARD_SMOKE requires OBJECT_FZ
+[PARTICLE] types can be found by right-clicking the script. 
 
-**For the sake of performance, whether one of these objects is loaded is NOT checked and loaded automatically before an attempt to spawn a particle. They must be loaded separately.**
-
-**Note: Not all particle types support all of these options.** The list of supported arguments can be found [here.](https://github.com/skawo/OoT-NPC-Maker/blob/master/NPC%20Maker/NPC%20Maker/Common/Dicts.cs#L32)
+**Note: Not all particle types support all of the below options.** The list of supported arguments can be found [here.](https://github.com/skawo/OoT-NPC-Maker/blob/master/NPC%20Maker/NPC%20Maker/Common/Dicts.cs#L32)
 
 * POSITION - The position to spawn the particle at. Has three subtypes:
    1. RELATIVE - The given coords are added to the actor's, and the particle spawns there,
@@ -654,6 +648,15 @@ Syntax:<br>
 * YAW - Decides rotation for the LIGHTNING particle.
 * DLIST - For the DISPLAY_LIST particle, the external dlist entry to use for drawing.
 * SPOTTED - Label name to jump to whenever the NPC spots Link for the SEARCH_EFFECT particle (used by Hylian Guards in the Castle Courtyard and the Deku Scrubs in the Woodfall Palace in Majora's Mask).
+
+**Certain particles require objects to be loaded:**
+
+   1. LIGHT_POINT requires _OBJECT_FHG_
+   2. SCORE requires _YABUSAME_POINT_
+   3. DODONGO_FIRE requires _OBJECT_DODONGO_
+   4. FREEZARD_SMOKE requires _OBJECT_FZ_
+
+For the sake of performance, whether one of these objects is loaded is NOT checked and loaded automatically before an attempt to spawn a particle. **They must be loaded separately.**
 
 Examples:<br>
 ![image](https://user-images.githubusercontent.com/43761362/173459551-5ac68fe0-9bc2-449a-a182-007596b280ed.png)
