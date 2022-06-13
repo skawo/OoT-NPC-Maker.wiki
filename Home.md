@@ -652,7 +652,7 @@ Syntax:<br>
 **Certain particles require objects to be loaded:**
 
    1. LIGHT_POINT requires _OBJECT_FHG_
-   2. SCORE requires _YABUSAME_POINT_
+   2. SCORE requires _OBJECT_YABUSAME_POINT_
    3. DODONGO_FIRE requires _OBJECT_DODONGO_
    4. FREEZARD_SMOKE requires _OBJECT_FZ_
 
