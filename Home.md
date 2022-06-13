@@ -110,7 +110,7 @@ This tab is used to define additional models and textures.
   8. Object ID - Object to use for this display list. This object is loaded into memory automatically when the actor is spawned - it doesn't need to be added to the scene object list. You can double click this field for a list of available objects. <br>
 If set to -1, the main actor object is used. If set to -2, no object is used, and the offset is instead used as a direct offset into RAM.
 
-* Segments data grid - Typically used to define extra textures for facial expressions, blinking, etc. N64 models can specify that a certain texture is found inside virtual memory (a segment). Setting the segment to point to the texture's location in physical memory causes that texture to be drawn.<br> 
+* Segments data grid - Typically used to define extra textures for facial expressions, blinking, etc. N64 models can specify that a certain texture is found inside virtual memory (a segment). Setting the segment to point to the texture's location in physical memory causes that texture to be drawn.<br><br>
 Initially, the segment is always set to the first entry in this list. Blinking and talking animations are supported automatically. The selected segment data entry can also be changed with the use of scripts.
 
   1. Name - Name for this entry. Used later in scripts to refer to an entry.
