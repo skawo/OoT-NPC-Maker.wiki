@@ -98,7 +98,7 @@ This tab is used to define additional models and textures.
 
 ![image](https://user-images.githubusercontent.com/43761362/173415176-afb1ccfe-c01b-4cf1-8377-2bb43928704f.png)
 
-* Extra display lists table - Used to define additional display lists. Can be used to make the NPC hold props, switch parts of their body with another, disable parts of the model, and draw display lists in general.
+* Extra display lists table - Used to define additional display lists. Can be used to make the NPC hold props, switch parts of their body with another, disable parts of the model, and draw display lists in general. To make it easier to set the translation and rotation values, an in-game editor can be enabled by recompiling the actor with the EXDLIST_EDITOR flag set to 1 and setting the actor's X Rotation to 2.
 
   1. Purpose - The name of the entry. Used later in scripts to refer to an entry.
   2. Color - The environment color to set while drawing this display lists. After being drawn, the color is reset to what it was before. Double click this cell to open a color picker.
