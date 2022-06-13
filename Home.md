@@ -656,8 +656,7 @@ Examples:<br>
 
 ###  Pickup
 
-This function works in a somewhat similar fashion to the TALK function. When used, it will create an area in which the player's actor icon will change to "Pick Up". The area's radius can be defined by setting the _Talk/trade radius_ on the behavior tab. <br><br>
-
+This function works in a somewhat similar fashion to the TALK function. When used, it will create an area in which the player's actor icon will change to "Pick Up". The area's radius can be defined by setting the _Talk/trade radius_ on the behavior tab. <br>
 Makes the actor pickuppable and able to be thrown. Further actions should be controlled by the _IF PICKUP_IDLE_, _IF PICKUP_THROWN_, _IF PICKUP_PICKED_UP_ and IF _PICKUP_LANDED_ functions. 
 
 Syntax<br>
@@ -737,7 +736,7 @@ Syntax<br>
 
 ### Ocarina
 
-This function works in a somewhat similar fashion to the TALK function. When used, it will create an area in which a song can be played. The area's radius can be defined by setting the _Talk/trade radius_ on the behaviour tab. If the specified song is played, the script jumps into the instruction block, where further logic can be defined. The list of possible songs can be found by right clicking the script. 
+This function works in a somewhat similar fashion to the TALK function. When used, it will create an area in which a song can be played. The area's radius can be defined by setting the _Talk/trade radius_ on the behavior tab. If the specified song is played, the script jumps into the instruction block, where further logic can be defined. The list of possible songs can be found by right clicking the script. 
 
 Syntax:<br>
 ![image](https://user-images.githubusercontent.com/43761362/173407322-577d6c79-63cd-4a36-9e4b-f9b38472f372.png)
@@ -1012,7 +1011,7 @@ Sets up a trade.
 Syntax:<br>
 ![image](https://user-images.githubusercontent.com/43761362/172512106-7ca282d1-0180-4d5d-bd8a-65f4ee48311c.png)
 
-This function works in a somewhat similar fashion to the TALK function. When used, it will create an area in which the player's actor icon will change to "Talk". The area's radius can be defined by setting the _Talk/trade radius_ on the behaviour tab. The player can talk to the NPC like normal while in that circle, or present them with a C button item.
+This function works in a somewhat similar fashion to the TALK function. When used, it will create an area in which the player's actor icon will change to "Talk". The area's radius can be defined by setting the _Talk/trade radius_ on the behavior tab. The player can talk to the NPC like normal while in that circle, or present them with a C button item.
 
 [ITEM_TO_TRADE] is the name of a trade item. You can find out the retail game's trade items by right-clicking the script and selecting the "Trade items" submenu.
 
