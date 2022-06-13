@@ -649,7 +649,7 @@ Syntax:<br>
 * DLIST - For the DISPLAY_LIST particle, the external dlist entry to use for drawing.
 * SPOTTED - Label name to jump to whenever the NPC spots Link for the SEARCH_EFFECT particle (used by Hylian Guards in the Castle Courtyard and the Deku Scrubs in the Woodfall Palace in Majora's Mask).
 
-Examples:
+Examples:<br>
 ![image](https://user-images.githubusercontent.com/43761362/173459551-5ac68fe0-9bc2-449a-a182-007596b280ed.png)
 
 ***
