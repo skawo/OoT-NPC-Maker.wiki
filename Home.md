@@ -702,8 +702,7 @@ _Message_Adult_ and _Message_Child_ can either be a name of a message defined fo
 
 ### Talk
 
-Makes the actor possible to be talked to. The range within which this is possible is defined in the Behavior tab.
-Upon being talked to, the script moves onto the block of code defined until the _endtalk_ tag.
+Creates an area in which the player's actor icon will change to "Talk". The area's radius can be defined by setting the _Talk/trade radius_ on the behavior tab. Upon the NPC being talked to, the script moves onto the block of code defined until the _endtalk_ tag.
 
 Syntax: <br>
 `talk [Message] ... endtalk`<br>
