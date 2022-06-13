@@ -656,6 +656,18 @@ Syntax<br>
 
 ***
 
+### Ocarina
+
+This function works in a somewhat similar fashion to the TALK function. When used, it will create an area in which a song can be played. If the specified song is played, the script jumps into the instruction block, where further logic can be defined. The list of possible songs can be found by right clicking the script.
+
+Syntax:<br>
+![image](https://user-images.githubusercontent.com/43761362/173407322-577d6c79-63cd-4a36-9e4b-f9b38472f372.png)
+
+Examples:<br>
+![image](https://user-images.githubusercontent.com/43761362/173407525-d619baf2-630e-46d5-9285-097466c1f331.png)
+
+***
+
 ###  (!) Position
 
 Makes the actor move. The script is halted until the NPC reaches the destination.
