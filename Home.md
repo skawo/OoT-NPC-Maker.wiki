@@ -193,7 +193,7 @@ This tab is used to define the general actor behavior.
 
 ## Messages Tab
 
-Used to define the textboxes the NPC can display. The controls for adding and removing messages should be self-explanatory - used the "Add" and "Delete" buttons below the message list. A preview of the messages is displayed below. You can change the font used for the message by providing `font.font_static` and `font.width_table` files extracted from the game.
+Used to define the textboxes the NPC can display. The controls for adding and removing messages should be self-explanatory - used the "Add" and "Delete" buttons below the message list. A preview of the messages is displayed below the editing field. You can change the font used for the message by providing `font.font_static` and `font.width_table` files extracted from the game.
 
 ![image](https://user-images.githubusercontent.com/43761362/173414201-ae399dc1-271f-4812-9db2-d8c4845b8bb7.png)
 
