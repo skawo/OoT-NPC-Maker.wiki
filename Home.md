@@ -624,7 +624,13 @@ Spawns a particle.
 Syntax:<br>
 ![image](https://user-images.githubusercontent.com/43761362/173459276-8269a8a7-9061-4c0a-beec-2d5358f7a6a7.png)
 
-[PARTICLE] types can be found by right-clicking the script.
+[PARTICLE] types can be found by right-clicking the script. Certain particles require objects to be loaded:
+   1. LIGHT_POINT requires OBJECT_FHG
+   2. SCORE requires YABUSAME_POINT
+   3. DODONGO_FIRE requires OBJECT_DODONGO
+   4. FREEZARD_SMOKE requires OBJECT_FZ
+
+**For the sake of performance, whether one of these objects is loaded is NOT checked and loaded automatically before an attempt to spawn a particle. They must be loaded separately.**
 
 **Note: Not all particle types support all of these options.** The list of supported arguments can be found [here.](https://github.com/skawo/OoT-NPC-Maker/blob/master/NPC%20Maker/NPC%20Maker/Common/Dicts.cs#L32)
 
