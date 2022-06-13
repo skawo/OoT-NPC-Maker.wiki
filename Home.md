@@ -96,7 +96,7 @@ This is used to set the environment color separately for each limb. For example,
 
 This tab is used to define additional models and textures.
 
-![image](https://user-images.githubusercontent.com/43761362/173408176-d8df4f7a-f266-4ddf-997d-a45ba4dfa380.png)
+![image](https://user-images.githubusercontent.com/43761362/173415176-afb1ccfe-c01b-4cf1-8377-2bb43928704f.png)
 
 * Extra display lists table - Used to define additional display lists. Can be used to make the NPC hold props, switch parts of their body with another, disable parts of the model, and draw display lists in general.
 
@@ -109,6 +109,7 @@ This tab is used to define additional models and textures.
   7. Limb - The limb of the main actor's object to attach this display list to. If set to -1, the display list is drawn relative to the actor position. If set to -2, the display list is drawn at absolute level coordinates. If set to -3, the display list is drawn directly in front of the camera.
   8. Object ID - Object to use for this display list. This object is loaded into memory automatically when the actor is spawned - it doesn't need to be added to the scene object list. You can double click this field for a list of available objects. <br>
 If set to -1, the main actor object is used. If set to -2, no object is used, and the offset is instead used as a direct offset into RAM.
+  9. Show type - How the display list should be drawn. "Not visible" - display list is not drawn. "_Replaces limb_" - The display list attached to the main object's model's specified limb is not drawn, and this one is drawn instead. "_With limb_" - Both the original display list and the one specified in this list are drawn. "_In skeleton_" - Like "_replaces limb_", but the display list is drawn as part of the original skeleton. This can be used as a way to create a "handle" to control specific limbs from the scripts.
 
 * Segments data grid - Typically used to define extra textures for facial expressions, blinking, etc. N64 models can specify that a certain texture is found inside virtual memory (a segment). Setting the segment to point to the texture's location in physical memory causes that texture to be drawn.<br><br>
 Initially, the segment is always set to the first entry in this list. Blinking and talking animations are supported automatically. The selected segment data entry can also be changed with the use of scripts.
@@ -126,7 +127,7 @@ If set to -1, the main actor object is used. If set to -2, no object is used, an
 
 This tab is used to define the general actor behavior.
 
-![image](https://user-images.githubusercontent.com/43761362/173249232-84e4b5cf-d57d-4910-8c82-d3beaa9578e6.png)
+![image](https://user-images.githubusercontent.com/43761362/173415206-7f936cef-c963-4edb-b005-84340413db36.png)
 
 * Look at Link type - Decides how the NPC will respond to Link moving around them.
   1. Body - Makes the entire NPC turn their whole model to look at Link,
@@ -191,6 +192,15 @@ This tab is used to define the general actor behavior.
 * Offset - Normally, the circle of light is drawn exactly at the chosen limb's base position. This can be used to adjust that position. Each of the number boxes corresponds to an axis - X, Y, Z, in that order.
 
 ## Messages Tab
+
+Used to define the textboxes the NPC can display. The controls for adding and removing messages should be self-explanatory - used the "Add" and "Delete" buttons below the message list. A preview of the messages is displayed below. You can change the font used for the message by providing `font.font_static` and `font.width_table` files extracted from the game.
+
+![image](https://user-images.githubusercontent.com/43761362/173414201-ae399dc1-271f-4812-9db2-d8c4845b8bb7.png)
+
+* Box type - Changes the message background.
+* Position - Changes the message positioning on the screen.
+
+Special tags are used for extra message functions, such as playing sounds, setting message color, etc. You can find all the tags by right clicking the editable message field. Click the desired tag to insert it into the message.
 
 ***
 
