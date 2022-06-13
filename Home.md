@@ -112,7 +112,7 @@ Used to define additional display lists. Can be used to make the NPC hold props,
 If set to -1, the main actor object is used. If set to -2, no object is used, and the offset is instead used as a direct offset into RAM.
   9. Show type - How the display list should be drawn. "Not visible" - display list is not drawn. "_Replaces limb_" - The display list attached to the main object's model's specified limb is not drawn, and this one is drawn instead. "_With limb_" - Both the original display list and the one specified in this list are drawn. "_In skeleton_" - Like "_replaces limb_", but the display list is drawn as part of the original skeleton. This can be used as a way to create a "handle" to control specific limbs from the scripts.
 
-### Segments data grid
+### Segments data table
 Typically used to define extra textures for facial expressions, blinking, etc. N64 models can specify that a certain texture is found inside virtual memory (a segment). Setting the segment to point to the texture's location in physical memory causes that texture to be drawn.<br><br>
 Initially, the segment is always set to the first entry in this list. Blinking and talking animations are supported automatically. The selected segment data entry can also be changed with the use of scripts.
 
