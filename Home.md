@@ -619,6 +619,39 @@ Syntax<br>
 
 ###  Particle
 
+Spawns a particle. 
+
+Syntax:<br>
+![image](https://user-images.githubusercontent.com/43761362/173459276-8269a8a7-9061-4c0a-beec-2d5358f7a6a7.png)
+
+[PARTICLE] types can be found by right-clicking the script.
+
+**Note: Not all particle types support all of these options.** The list of supported arguments can be found [here.](https://github.com/skawo/OoT-NPC-Maker/blob/master/NPC%20Maker/NPC%20Maker/Common/Dicts.cs#L32)
+
+* POSITION - The position to spawn the particle at. Has three subtypes:
+   1. RELATIVE - The given coords are added to the actor's, and the particle spawns there,
+   2. ABSOLUTE - The given coords are used directly,
+   3. DIRECTION - The given coords are relative to the actor's rotation and position. So, for example, using this subtype and setting [Z] to 100 will spawn the particle by 100 units in front of the NPC.
+* ACCELERATION - How fast the particle will increase its speed in each axis when moving.
+* VELOCITY - Initial particle speed.
+* COLOR1/COLOR2 - Particle color is most often decided by using these two colours in various ways.
+* SCALE - Particle size. Unlike model scale, most particles require scales above 100 to be visible.
+* SCALE_UPDATE - The amount the particle will resize itself each frame.
+* SCALE_UPDATE_DOWN - The amount the particle will resize itself each frame when shrinking.
+* OPACITY - How see-through the particle is. Takes values between 0 and 255.
+* RANDOMIZE_XZ - In bubble particles, it makes them automatically move from side to size to simulate floating.
+* SCORE_AMOUNT - For the SCORE particle, decides the shown number. 0 = 30, 1 = 60, 2 = 100.
+* COUNT - How many particles to spawn.
+* LIGHTPOINT_COLOR - For the LIGHT_POINT particle, which uses colors from a pre-made list.
+* FADE_DELAY - For the DODONGO_FIRE particle, decides how long the particle will stay visible before fading out.
+* DURATION - Amount of time the particle exists before vanishing.
+* YAW - Decides rotation for the LIGHTNING particle.
+* DLIST - For the DISPLAY_LIST particle, the external dlist entry to use for drawing.
+* SPOTTED - Label name to jump to whenever the NPC spots Link for the SEARCH_EFFECT particle (used by Hylian Guards in the Castle Courtyard and the Deku Scrubs in the Woodfall Palace in Majora's Mask).
+
+Examples:
+![image](https://user-images.githubusercontent.com/43761362/173459551-5ac68fe0-9bc2-449a-a182-007596b280ed.png)
+
 ***
 
 ###  Pickup
