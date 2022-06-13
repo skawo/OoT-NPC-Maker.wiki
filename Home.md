@@ -120,7 +120,7 @@ If set to -1, the main actor object is used. If set to -2, no object is used, an
 
 * Blinking / Talking segment - Used to select which segment's textures should be used for blinking and talking. 
 * Blinking / Talking frames between - Used to select how often the blinking/talking textures should update.
-* Blinking / Talking pattern - Used to specify the order of textures to use for blinking and talking. Should take the form of a comma-separated list of segment data entry names.
+* Blinking / Talking pattern - Used to specify the order of textures to use for blinking and talking. Should take the form of a comma-separated list of segment data entry names, e.g `Eyes_1,Eyes_2,Eyes_3`
 
 ## Behavior Tab
 
