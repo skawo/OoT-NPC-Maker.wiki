@@ -102,7 +102,7 @@ This tab is used to define additional models and textures.
 
   1. Purpose - The name of the entry. Used later in scripts to refer to an entry.
   2. Color - The environment color to set while drawing this display lists. After being drawn, the color is reset to what it was before. Double click this cell to open a color picker.
-  3. Offset - Offset into the specified object to the place where the display list is defined.
+  3. Offset - Offset into the specified object to where the display list is defined.
   4. X,Y,Z Transl. - Position offset for the display list. 
   5. X,Y,Z Rot. - Rotation offset for the display list.
   6. Scale - Scale for the display list. Display lists inherit the scale of the limb they're attached to - if your main actor has scale of 0.01, setting this scale to 0.01 as well will result in the display list being drawn at 0.0001 scale.
