@@ -593,14 +593,14 @@ You can find the values for INVENTORY_ITEM and AWARD_ITEM by right-clicking the 
 
 ###  Kill
 
-Used to destroy actors.
+Used to destroy actors. If an NPC Maker actor is destroyed, the script execution immediately ends.
 
 Syntax: <br>
 `kill TARGET`
 
 TARGET can be one of the following:
 
-1. SELF - The actor executing the script
+1. SELF - The actor executing the script. **This stops the script!**
 2. NPCMAKER [id] - An NPC Maker actor with a given ID
 3. ACTOR_ID [id] - Closest actor with a given ID
 4. PLAYER - Player actor. **This is NOT the way to reduce the player's health to 0 - this will just delete the player actor!**
