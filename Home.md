@@ -656,7 +656,7 @@ Examples:<br>
 
 ###  Pickup
 
-Makes the actor pickuppable. Further actions should be controlled by the _IF PICKUP_IDLE_, _IF PICKUP_THROWN_, _IF PICKUP_PICKED_UP_ and IF _PICKUP_LANDED_ functions. 
+Makes the actor pickuppable and able to be thrown. Further actions should be controlled by the _IF PICKUP_IDLE_, _IF PICKUP_THROWN_, _IF PICKUP_PICKED_UP_ and IF _PICKUP_LANDED_ functions. 
 
 Syntax<br>
 `pickup`
