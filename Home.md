@@ -631,7 +631,7 @@ Syntax:<br>
 * POSITION - The position to spawn the particle at. Has three subtypes:
    1. RELATIVE - The given coords are added to the actor's, and the particle spawns there,
    2. ABSOLUTE - The given coords are used directly,
-   3. DIRECTION - The given coords are relative to the actor's rotation and position. So, for example, using this subtype and setting [Z] to 100 will spawn the particle by 100 units in front of the NPC.
+   3. DIRECTION - The given coords are relative to the actor's rotation and position. So, for example, using this subtype and setting [Z] to 100 will spawn the particle 100 units in front of the NPC.
 * ACCELERATION - How fast the particle will increase its speed in each axis when moving.
 * VELOCITY - Initial particle speed.
 * COLOR1/COLOR2 - Particle color is most often decided by using these two colours in various ways.
