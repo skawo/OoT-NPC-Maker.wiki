@@ -780,6 +780,7 @@ SUBJECT can be one of the following:
 5. REF_ACTOR - Actor currently set by **SET REF_ACTOR**
 
 If `Ignore Y` is set to true, the NPC will follow collision as it moves instead of strictly adhering to the given Y_COORD.
+If the NPC gets stuck on its way, it will stop and the movement will be considered completed.
 
 ***
 
