@@ -634,8 +634,8 @@ Syntax:<br>
    1. RELATIVE - The given coords are added to the actor's, and the particle spawns there,
    2. ABSOLUTE - The given coords are used directly,
    3. DIRECTION - The given coords are relative to the actor's rotation and position. So, for example, using this subtype and setting [Z] to 100 will spawn the particle 100 units in front of the NPC.
-   4. RELATIVE_REFACTOR - Same as "RELATIVE", but using REF_ACTOR's coordinates.
-   5. DIRECTION_REFACTOR - Same as "DIRECTION", but using REF_ACTOR's coordinates.
+   4. RELATIVE_REF_ACTOR - Same as "RELATIVE", but using REF_ACTOR's coordinates.
+   5. DIRECTION_REF_ACTOR - Same as "DIRECTION", but using REF_ACTOR's coordinates.
 
 * ACCELERATION - How fast the particle will increase its speed in each axis when moving.
 * VELOCITY - Initial particle speed.
@@ -768,15 +768,15 @@ Syntax:<br>
 `position MOVE_BY [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
 `position MOVE_TO [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
 `position DIRECTION_MOVE_BY [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
-`position MOVE_BY_REFACTOR [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
-`position DIRECTION_MOVE_BY_REFACTOR [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
+`position MOVE_BY_REF_ACTOR [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
+`position DIRECTION_MOVE_BY_REF_ACTOR [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
 
 * The `SET` subtype immediately moves the actor to the specified position. 
 * The `MOVE_TO` subtype makes the actor move to the specified coordinate in the level, at the provided speed.
 * The `MOVE_BY` subtype makes the actor move by the specified distance in each axis, at the provided speed. 
 * The `DIRECTION_MOVE_BY` subtype is the same as the `MOVE_BY` subtype, except that the movement is done relative to the actor's rotation. So, for example, using this subtype and setting the Z_COORD to 100 will make the NPC move forward by 100 units.
-* The `MOVE_BY_REFACTOR` subtype os the same as the `MOVE_BY` subtype, but the position is calculated relative to the REF_ACTOR. 
-* The `DIRECTION_MOVE_BY` subtype os the same as the `DIRECTION_MOVE_BY` subtype, but the position is calculated relative to the REF_ACTOR and using REF_ACTOR's rotation. 
+* The `MOVE_BY_REF_ACTOR` subtype os the same as the `MOVE_BY` subtype, but the position is calculated relative to the REF_ACTOR. 
+* The `DIRECTION_MOVE_BY_REF_ACTOR` subtype os the same as the `DIRECTION_MOVE_BY` subtype, but the position is calculated relative to the REF_ACTOR and using REF_ACTOR's rotation. 
 
 SUBJECT can be one of the following:
 
