@@ -634,6 +634,9 @@ Syntax:<br>
    1. RELATIVE - The given coords are added to the actor's, and the particle spawns there,
    2. ABSOLUTE - The given coords are used directly,
    3. DIRECTION - The given coords are relative to the actor's rotation and position. So, for example, using this subtype and setting [Z] to 100 will spawn the particle 100 units in front of the NPC.
+   4. RELATIVE_REFACTOR - Same as "RELATIVE", but using REF_ACTOR's coordinates.
+   5. DIRECTION_REFACTOR - Same as "DIRECTION", but using REF_ACTOR's coordinates.
+
 * ACCELERATION - How fast the particle will increase its speed in each axis when moving.
 * VELOCITY - Initial particle speed.
 * COLOR1/COLOR2 - Particle color is most often decided by using these two colours in various ways.
@@ -765,11 +768,15 @@ Syntax:<br>
 `position MOVE_BY [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
 `position MOVE_TO [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
 `position DIRECTION_MOVE_BY [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
+`position MOVE_BY_REFACTOR [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
+`position DIRECTION_MOVE_BY_REFACTOR [SUBJECT] [X_COORD] [Y_COORD] [Z_COORD] [SPEED] [Ignore Y: true/false]`<br>
 
 * The `SET` subtype immediately moves the actor to the specified position. 
 * The `MOVE_TO` subtype makes the actor move to the specified coordinate in the level, at the provided speed.
 * The `MOVE_BY` subtype makes the actor move by the specified distance in each axis, at the provided speed. 
 * The `DIRECTION_MOVE_BY` subtype is the same as the `MOVE_BY` subtype, except that the movement is done relative to the actor's rotation. So, for example, using this subtype and setting the Z_COORD to 100 will make the NPC move forward by 100 units.
+* The `MOVE_BY_REFACTOR` subtype os the same as the `MOVE_BY` subtype, but the position is calculated relative to the REF_ACTOR. 
+* The `DIRECTION_MOVE_BY` subtype os the same as the `DIRECTION_MOVE_BY` subtype, but the position is calculated relative to the REF_ACTOR and using REF_ACTOR's rotation. 
 
 SUBJECT can be one of the following:
 
@@ -1003,6 +1010,8 @@ All of the parameters inside the `spawn..endspawn` block are optional and set to
 "ABSOLUTE" - at the exact coordinates in the level.<br>
 "RELATIVE" - coordinates are added to the coordinates of the actor using the spawn function.<br>
 "DIRECTION" - coordinates are added to the coordinates of the actor using the spawn function, but aligned to the actor's rotation. For example, spawning with `POSITION DIRECTION 0 0 100` will spawn the actor 100 units in front of the spawning actor.<br>
+"RELATIVE_REFACTOR" - Same as "RELATIVE", but the coordinates are calculated using REF_ACTOR's position.<br> 
+"DIRECTION_REFACTOR" - Same as "DIRECTION", but the coordinates are calculated using REF_ACTOR's position and rotation.<br>
 
 * ROTATION - the rotation to spawn the actor with. Value should be given in binary degrees. For easy conversion, you can use the `DEG_` prefix to convert regular degrees to binary degrees. For example:<br>
 `ROTATION DEG_0 DEG_180 DEG_0`<br>
