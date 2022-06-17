@@ -3,3 +3,6 @@ These pages document the functionality of NPC Maker.
 [Installation](https://github.com/skawo/OoT-NPC-Maker/wiki/1.-Installation) - describes the process of compiling the actor and adding it to the game.<br>
 [GUI](https://github.com/skawo/OoT-NPC-Maker/wiki/2.-GUI) - describes the basic functions found in the graphical interface.<br>
 [Scripts](https://github.com/skawo/OoT-NPC-Maker/wiki/3.-Scripts) - describes how to write scripts.<br>
+
+![Logo Image](https://user-images.githubusercontent.com/43761362/174236834-aac9f2e1-28ef-46d4-a52d-692f37c59f4d.png)
+
